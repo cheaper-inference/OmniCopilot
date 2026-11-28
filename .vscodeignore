@@ -19,3 +19,6 @@ assets/icon.svg
 .env.*
 !.env.example
 .github/**
+
+# written by the Publish workflow before packaging
+release-notes.md

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.3
+
+A packaging-only release. The extension's code is the same as in 1.5.2.
+
+### Fixed
+
+- **The release notes stay out of the package.** The Publish workflow writes `release-notes.md` at the
+  root of the repository before it packages the extension, so a package built by the workflow carried
+  that file (103 files instead of 102). No published version included it. The file is now listed in
+  `.vscodeignore`.
+
 ## 1.5.2
 
 A text-only release: the store listing and the notices no longer quote counts that go out of date.
