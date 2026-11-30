@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot"><strong>🧩 Install from the VS Code Marketplace</strong></a><br>
+  <a href="https://marketplace.visualstudio.com/items?itemName=CheaperInference.omnicopilot"><strong>🧩 Install from the VS Code Marketplace</strong></a><br>
   <a href="https://open-vsx.org/extension/diegosouzapw/omnicopilot"><strong>🔓 Install from Open VSX</strong></a> <em>(Cursor, Windsurf, VSCodium, Theia, code-server…)</em>
 </p>
 
@@ -57,7 +57,7 @@ Already running OmniRoute somewhere else (home server, VPS, tunnel)? Point the e
 ### 2. Install this extension
 
 Search for **"OmniRoute"** in the VS Code Extensions view — it resolves from the
-[Marketplace](https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot) on VS Code
+[Marketplace](https://marketplace.visualstudio.com/items?itemName=CheaperInference.omnicopilot) on VS Code
 and from [Open VSX](https://open-vsx.org/extension/diegosouzapw/omnicopilot) on forks like Cursor,
 Windsurf and VSCodium. Or grab the `.vsix` from the [releases](https://github.com/cheaper-inference/OmniCopilot/releases).
 

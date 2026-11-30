@@ -2,8 +2,8 @@
   "name": "omnicopilot",
   "displayName": "OmniRoute by Cheaper Inference for GitHub Copilot Chat",
   "description": "OmniRoute by Cheaper Inference. Created by Diego Souza. Unified AI router, MIT, self-hosted, free.",
-  "version": "1.5.3",
-  "publisher": "diegosouzapw",
+  "version": "1.5.4",
+  "publisher": "CheaperInference",
   "author": {
     "name": "Diego Souza",
     "url": "https://github.com/diegosouzapw"

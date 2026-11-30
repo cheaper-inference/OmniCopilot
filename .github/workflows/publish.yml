@@ -77,6 +77,35 @@ jobs:
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: npx vsce package -o "omnicopilot-$VERSION.vsix"
+      # Open VSX stays on the diegosouzapw namespace, so existing installs in Cursor, Windsurf,
+      # VSCodium and the other editors keep receiving updates.
+      - name: Package for Open VSX (namespace diegosouzapw)
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          npm pkg set publisher=diegosouzapw
+          npx vsce package -o "omnicopilot-$VERSION-openvsx.vsix"
+          git checkout -- package.json
+      - name: Both packages carry the same files and the right publisher
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          market="omnicopilot-$VERSION.vsix"
+          openvsx="omnicopilot-$VERSION-openvsx.vsix"
+          if ! diff -q <(unzip -Z1 "$market" | sort) <(unzip -Z1 "$openvsx" | sort); then
+            echo "::error::The Marketplace and Open VSX packages do not contain the same files"
+            exit 1
+          fi
+          market_publisher=$(unzip -p "$market" extension/package.json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).publisher")
+          openvsx_publisher=$(unzip -p "$openvsx" extension/package.json | node -p "JSON.parse(require('fs').readFileSync(0,'utf8')).publisher")
+          if [ "$market_publisher" != "CheaperInference" ]; then
+            echo "::error::$market publisher is '$market_publisher', expected CheaperInference"
+            exit 1
+          fi
+          if [ "$openvsx_publisher" != "diegosouzapw" ]; then
+            echo "::error::$openvsx publisher is '$openvsx_publisher', expected diegosouzapw"
+            exit 1
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release
@@ -119,7 +148,7 @@ jobs:
       - name: Publish to Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx --yes ovsx@1.4.0 publish --skip-duplicate "omnicopilot-$VERSION.vsix" -p "$OVSX_PAT"
+        run: npx --yes ovsx@1.4.0 publish --skip-duplicate "omnicopilot-$VERSION-openvsx.vsix" -p "$OVSX_PAT"
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

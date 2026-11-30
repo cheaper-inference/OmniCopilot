@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.4
+
+The extension moves to the `CheaperInference` publisher on the VS Code Marketplace. The code is the
+same as in 1.5.3.
+
+### Changed
+
+- **New Marketplace ID: `CheaperInference.omnicopilot`.** The listing moved from
+  `diegosouzapw.omnicopilot` to the `CheaperInference` publisher. Settings keep their names.
+- **Open VSX keeps `diegosouzapw/omnicopilot`.** The Publish workflow builds a second package with
+  the old publisher for Open VSX, so Cursor, Windsurf, VSCodium and the other editors that install
+  from there keep updating the same extension.
+
 ## 1.5.3
 
 A packaging-only release. The extension's code is the same as in 1.5.2.

@@ -40,9 +40,9 @@ package the run already built, to the store that was left out.
 
 **Marketplace: Trusted Publishing, no token.** The workflow signs in with GitHub OIDC
 (`vsce publish --oidc`), so no Marketplace token is stored anywhere. The Marketplace credential
-it receives lasts 15 minutes. The owner of the `diegosouzapw` publisher creates the policy once:
+it receives lasts 15 minutes. The owner of the `CheaperInference` publisher creates the policy once:
 
-1. Open https://marketplace.visualstudio.com/manage, select the `diegosouzapw` publisher, then
+1. Open https://marketplace.visualstudio.com/manage, select the `CheaperInference` publisher, then
    **Trusted Publishing**, and expand **Create**.
 2. Fill in the fields:
 
@@ -107,7 +107,7 @@ The token is **not** created on the Marketplace management page
 (`marketplace.visualstudio.com/manage/...`) — that page has no token screen. It lives on a
 separate site:
 
-1. Go to **https://dev.azure.com** and sign in with the account that owns the `diegosouzapw`
+1. Go to **https://dev.azure.com** and sign in with the account that owns the `CheaperInference`
    publisher.
 2. User settings (gear icon, top right) → **Personal access tokens** → **+ New Token**.
 3. **Organization: "All accessible organizations"** — this is not optional. A token scoped to a
@@ -127,7 +127,7 @@ Actions.
 ### Publish
 
 ```bash
-npx vsce login diegosouzapw   # interactive: pastes the PAT into the OS keychain, once
+npx vsce login CheaperInference   # interactive: pastes the PAT into the OS keychain, once
 npx vsce publish               # bumps nothing — publishes package.json's current version
 ```
 
@@ -136,7 +136,7 @@ Prefer `vsce login` when a human is present — the token then never appears in 
 transcript. If a token *did* travel through a chat or CI log, rotate it on dev.azure.com after
 publishing.
 
-Sanity-check a token before publishing: `npx vsce verify-pat diegosouzapw`.
+Sanity-check a token before publishing: `npx vsce verify-pat CheaperInference`.
 
 ### Verifying the publish landed
 
@@ -148,7 +148,7 @@ immediately, hit the gallery API directly:
 curl -s -X POST "https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json;api-version=7.2-preview.1" \
-  -d '{"filters":[{"criteria":[{"filterType":7,"value":"diegosouzapw.omnicopilot"}],"pageSize":1,"pageNumber":1}],"flags":914}'
+  -d '{"filters":[{"criteria":[{"filterType":7,"value":"CheaperInference.omnicopilot"}],"pageSize":1,"pageNumber":1}],"flags":914}'
 ```
 
 `filterType: 7` means "look up by extension id".
@@ -157,7 +157,7 @@ curl -s -X POST "https://marketplace.visualstudio.com/_apis/public/gallery/exten
 for well over ten minutes while the release was already live. The authoritative check is
 
 ```bash
-npx vsce show diegosouzapw.omnicopilot     # lists every published version
+npx vsce show CheaperInference.omnicopilot     # lists every published version
 ```
 
 and the definitive one is fetching the artifact itself — a `200` here means the version
@@ -165,7 +165,7 @@ exists on the CDN, whatever any page or query says:
 
 ```bash
 curl -sIL -o /dev/null -w '%{http_code}\n' \
-  https://marketplace.visualstudio.com/_apis/public/gallery/publishers/diegosouzapw/vsextensions/omnicopilot/<version>/vspackage
+  https://marketplace.visualstudio.com/_apis/public/gallery/publishers/CheaperInference/vsextensions/omnicopilot/<version>/vspackage
 ```
 
 Do not re-publish because a page still shows the old version — you will only get
@@ -174,6 +174,10 @@ Do not re-publish because a page still shows the old version — you will only g
 ---
 
 ## 2. Open VSX Registry (`ovsx`)
+
+Open VSX stays on the `diegosouzapw` namespace (`diegosouzapw/omnicopilot`). The Publish workflow
+publishes a second package there, `omnicopilot-X.Y.Z-openvsx.vsix`, with the publisher
+`diegosouzapw`.
 
 ### One-time setup — namespace + token
 
