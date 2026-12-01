@@ -56,6 +56,14 @@ it receives lasts 15 minutes. The owner of the `diegosouzapw` publisher creates 
 
 3. Select **Create**.
 
+The policy exists only on that page: `vsce` 4.1 has no command that creates or lists one. While the
+publisher has no policy that matches the run, the Marketplace step fails with
+`401 Unauthorized: The token could not be exchanged for the specified publisher`.
+
+The **Environment** field is optional on the Marketplace side. Left empty, the policy is not
+restricted to an environment, so the tag rule of the `marketplace` environment (below) no longer
+decides which runs can publish.
+
 **The `marketplace` environment: this is what restricts a publish to version tags.** A
 manually started workflow runs the workflow file of the ref it is started from, so the tag
 check inside the file cannot be the guard: a branch could remove it. Create the environment the
@@ -75,10 +83,12 @@ the token.
 run does not block a merge until the job `Types, lint, tests, translations, package` is added
 as a required status check to the `Protect default branch` ruleset (Settings → Rules).
 
-**Status:** the workflow was added in 1.5.1 and has not published a version yet, so its first run
-is its test. `--oidc` needs `@vscode/vsce` 4.x; the workflow runs that version for the publish
-step only, and packages with the version in `package-lock.json`. `ovsx` 1.4 also has a
-`--trusted-publishing` option; it is not set up here, Open VSX still uses the token.
+**Status:** the workflow published its first version, 1.5.3, on 2026-11-29. 1.5.2 was published by
+hand (sections 1 and 2): the publisher had no policy yet, and both attempts of its run stopped at
+the 401 above. The policy that published 1.5.3 was created with the **Environment** field empty.
+`--oidc` needs `@vscode/vsce` 4.x; the workflow runs that version for the publish step only, and
+packages with the version in `package-lock.json`. `ovsx` 1.4 also has a `--trusted-publishing`
+option; it is not set up here, Open VSX still uses the token.
 
 The sections below are the manual way: what the workflow does, and the fallback if it fails.
 
