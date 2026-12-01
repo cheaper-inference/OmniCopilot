@@ -85,11 +85,10 @@ as a required status check to the `Protect default branch` ruleset (Settings →
 
 **Status:** the workflow published its first version, 1.5.3, on 2026-11-29. 1.5.2 was published by
 hand (sections 1 and 2): the publisher had no policy yet, and both attempts of its run stopped at
-the 401 above. The policy that published 1.5.3 was created with the **Environment** field empty; one
-that names `marketplace`, as in the table, has not been tried yet.
-`--oidc` needs `@vscode/vsce` 4.x; the workflow runs that version for the publish
-step only, and packages with the version in `package-lock.json`. `ovsx` 1.4 also has a
-`--trusted-publishing` option; it is not set up here, Open VSX still uses the token.
+the 401 above. The policy that published 1.5.3 was created with the **Environment** field empty.
+`--oidc` needs `@vscode/vsce` 4.x; the workflow runs that version for the publish step only, and
+packages with the version in `package-lock.json`. `ovsx` 1.4 also has a `--trusted-publishing`
+option; it is not set up here, Open VSX still uses the token.
 
 The sections below are the manual way: what the workflow does, and the fallback if it fails.
 
