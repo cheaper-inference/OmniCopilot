@@ -1,5 +1,11 @@
 import { randomBytes } from "node:crypto";
 import { classifyNetworkError, type ProbeFailure, type ProbeResult } from "./diagnostics";
+import {
+  createResponseParser,
+  responseEvents,
+  toResponsesRequest,
+  unfinishedResponse,
+} from "./responses";
 import { isFramingAllowed } from "./embed";
 import { OmniRouteRequestError } from "./requestError";
 import { parseRetryAfter, retryDelayFromMessage } from "./retry";
@@ -254,17 +260,24 @@ export class OmniRouteClient {
     }
   }
 
-  /** POST /chat/completions with stream:true, yielding normalized events. */
-  async *streamChat(request: ChatRequest, signal: AbortSignal): AsyncGenerator<StreamEvent> {
+  /** Stream one model request. `responses` is selected only from an explicit
+   * supported endpoint, never from the model id. */
+  async *streamChat(
+    request: ChatRequest,
+    signal: AbortSignal,
+    protocol: "chat" | "responses" = "chat"
+  ): AsyncGenerator<StreamEvent> {
+    const endpoint = protocol === "responses" ? "responses" : "chat/completions";
+    const body = protocol === "responses" ? toResponsesRequest(request) : request;
     let res: Response;
     try {
-      res = await fetch(`${this.baseUrl}/chat/completions`, {
+      res = await fetch(`${this.baseUrl}/${endpoint}`, {
         method: "POST",
         headers: {
           ...headers(this.opts.apiKey, true),
           ...(this.opts.project ? { "x-omniroute-project": this.opts.project } : {}),
         },
-        body: JSON.stringify(request),
+        body: JSON.stringify(body),
         signal,
       });
     } catch (err) {
@@ -285,7 +298,8 @@ export class OmniRouteClient {
       );
     }
 
-    const assembler = new ToolCallAssembler();
+    const assembler = protocol === "chat" ? new ToolCallAssembler() : undefined;
+    const parser = protocol === "responses" ? createResponseParser() : undefined;
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -311,12 +325,17 @@ export class OmniRouteClient {
         while ((newlineIdx = buffer.indexOf("\n")) !== -1) {
           const line = buffer.slice(0, newlineIdx).replace(/\r$/, "");
           buffer = buffer.slice(newlineIdx + 1);
-          yield* this.handleSseLine(line, assembler);
+          yield* protocol === "responses"
+            ? this.handleResponseLine(line, parser!)
+            : this.handleSseLine(line, assembler!);
         }
       }
       // Flush any tool calls still being assembled when the stream ends
       // without an explicit finish_reason line.
-      yield* assembler.flush();
+      if (assembler) yield* assembler.flush();
+      if (parser) {
+        for (const unfinished of unfinishedResponse(parser)) yield unfinished;
+      }
     } finally {
       // Free the connection of an attempt that ended before the body was
       // fully read (an error inside the stream, a consumer that stopped), so
@@ -325,6 +344,16 @@ export class OmniRouteClient {
       await reader.cancel().catch(() => undefined);
       reader.releaseLock();
     }
+  }
+
+  private *handleResponseLine(
+    line: string,
+    parser: ReturnType<typeof createResponseParser>
+  ): Generator<StreamEvent> {
+    if (!line.startsWith("data:")) return;
+    const payload = line.slice(5).trim();
+    if (!payload || payload === "[DONE]") return;
+    yield* responseEvents(payload, parser);
   }
 
   private *handleSseLine(line: string, assembler: ToolCallAssembler): Generator<StreamEvent> {

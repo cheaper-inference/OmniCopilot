@@ -20,6 +20,7 @@ import {
   type EffortSchema,
 } from "./reasoning";
 import { requestParamsFromModelOptions } from "./requestParams";
+import { usesResponsesProtocol } from "./responses";
 import { DEFAULT_RETRY_POLICY, nextRetryDelay } from "./retry";
 import { createToolNameAliases } from "./toolNames";
 import type { ChatRequest, OmniRouteCombo, OmniRouteModel, StreamUsage } from "./types";
@@ -27,6 +28,7 @@ import { USAGE_MIME_TYPE, buildUsagePayload } from "./usage";
 
 interface OmniModelInfo extends vscode.LanguageModelChatInformation {
   omniModelId: string;
+  responsesProtocol: boolean;
   /** #14 — proposed-API (`chatProvider`) field read by the host via duck
    * typing; scopes an entry to one chat session type (the Agents window's
    * agent host) and removes it from the general picker. See agentsWindow.ts. */
@@ -470,6 +472,7 @@ export class OmniRouteChatProvider
           imageInput: caps.vision === true,
         },
         omniModelId: model.id,
+        responsesProtocol: usesResponsesProtocol(model),
         ...(isReasoningModel(model)
           ? {
               configurationSchema: buildEffortSchema(
@@ -595,7 +598,11 @@ export class OmniRouteChatProvider
         let answered = false;
 
         try {
-          for await (const event of client.streamChat(request, abort.signal)) {
+          for await (const event of client.streamChat(
+            request,
+            abort.signal,
+            model.responsesProtocol ? "responses" : "chat"
+          )) {
             if (token.isCancellationRequested) break;
             if (event.kind === "usage") {
               serverUsage = event.usage;
