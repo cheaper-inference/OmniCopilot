@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "เลือกโมเดลของคุณ",
   "walkthrough.pickModel.description": "เปิด จัดการโมเดล แล้วเลือก OmniRoute และติ๊กโมเดลที่ต้องการในตัวเลือกโมเดลของแชท\n[จัดการโมเดล](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "ใช้ OmniRoute สำหรับชื่อแชท ข้อความคอมมิต และแชทอินไลน์",
-  "walkthrough.utility.description": "ชื่อแชท ข้อความคอมมิต และแชทอินไลน์ใช้การตั้งค่าโมเดลของตัวเอง ชี้ไปที่โมเดล OmniRoute เพื่อให้งานเหล่านั้นทำงานบนเกตเวย์ของคุณด้วย\n[เปิดการตั้งค่า](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "ชื่อแชท ข้อความคอมมิต และแชทอินไลน์ใช้การตั้งค่าโมเดลของตัวเอง ชี้ไปที่โมเดล OmniRoute เพื่อให้งานเหล่านั้นทำงานบนเกตเวย์ของคุณด้วย\n[เปิดการตั้งค่า](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "รหัสโมเดลที่คงอยู่ในตัวเลือกสั้นของ Copilot พร้อมกับคอมโบ"
 }

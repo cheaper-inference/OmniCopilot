@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "मॉडेलने अवैध आर्ग्युमेंटसह साधन कॉल पाठवला.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "उत्तर लिहिण्यापूर्वीच मॉडेलने आपली संपूर्ण आउटपुट मर्यादा वापरली. omnicopilot.maxOutputTokens सेटिंगचे मूल्य वाढवा किंवा विचार प्रयत्न कमी करा.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "या वर्कस्पेसची API की {0} साधनाला दिली जाईल, ज्याचे कॉन्फिगरेशन तुमचे सर्व प्रोजेक्ट शेअर करतात.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "संग्रहित API की {0} साठी मंजूर नाही आणि ती तिथे पाठवली जात नाही. ती येथे वापरण्यासाठी \"सेव्ह करा आणि चाचणी करा\" दाबा."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "संग्रहित API की {0} साठी मंजूर नाही आणि ती तिथे पाठवली जात नाही. ती येथे वापरण्यासाठी \"सेव्ह करा आणि चाचणी करा\" दाबा.",
+  "Search models": "मॉडेल शोधा",
+  "vendor or model": "पुरवठादार किंवा मॉडेल"
 }

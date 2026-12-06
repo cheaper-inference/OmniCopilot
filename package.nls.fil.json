@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "Piliin ang iyong mga model",
   "walkthrough.pickModel.description": "Buksan ang Manage Models, piliin ang OmniRoute at lagyan ng tsek ang mga model na gusto mo sa chat model picker.\n[Buksan ang Manage Models](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Gamitin ang OmniRoute para sa mga pamagat, commit message at inline chat",
-  "walkthrough.utility.description": "Ang mga pamagat ng chat, commit message at inline chat ay may sariling mga setting ng model. Ituro ang mga ito sa isang OmniRoute model para tumakbo rin ang mga iyon sa iyong gateway.\n[Buksan ang Settings](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "Ang mga pamagat ng chat, commit message at inline chat ay may sariling mga setting ng model. Ituro ang mga ito sa isang OmniRoute model para tumakbo rin ang mga iyon sa iyong gateway.\n[Buksan ang Settings](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "Mga model id na mananatili sa maikling picker ng Copilot, kasama ang mga combo."
 }

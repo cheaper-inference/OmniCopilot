@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "Pilih model Anda",
   "walkthrough.pickModel.description": "Buka Kelola Model, pilih OmniRoute, lalu centang model yang Anda inginkan di pemilih model obrolan.\n[Kelola Model](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Gunakan OmniRoute untuk judul obrolan, pesan commit, dan obrolan inline",
-  "walkthrough.utility.description": "Judul obrolan, pesan commit, dan obrolan inline memakai pengaturan model masing-masing. Arahkan ke model OmniRoute agar semuanya juga berjalan di gateway Anda.\n[Buka Pengaturan](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "Judul obrolan, pesan commit, dan obrolan inline memakai pengaturan model masing-masing. Arahkan ke model OmniRoute agar semuanya juga berjalan di gateway Anda.\n[Buka Pengaturan](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "ID model yang tetap ada di pemilih pendek Copilot, bersama combo."
 }

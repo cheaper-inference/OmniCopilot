@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "בחרו את המודלים שלכם",
   "walkthrough.pickModel.description": "פתחו את ניהול המודלים, בחרו את OmniRoute וסמנו את המודלים שתרצו לראות בבורר המודלים של הצ'אט.\n[ניהול מודלים](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "שימוש ב-OmniRoute לכותרות, להודעות קומיט ולצ'אט המוטמע",
-  "walkthrough.utility.description": "כותרות צ'אט, הודעות קומיט וצ'אט מוטמע משתמשים בהגדרות המודל שלהם. כוונו אותם למודל של OmniRoute כדי שגם אלה ירוצו על השער שלכם.\n[פתח הגדרות](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "כותרות צ'אט, הודעות קומיט וצ'אט מוטמע משתמשים בהגדרות המודל שלהם. כוונו אותם למודל של OmniRoute כדי שגם אלה ירוצו על השער שלכם.\n[פתח הגדרות](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "מזהי מודלים שנשארים בבורר הקצר של Copilot, לצד השילובים."
 }

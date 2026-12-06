@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "モデルを選ぶ",
   "walkthrough.pickModel.description": "「モデルの管理」を開き、OmniRouteを選択して、チャットのモデルピッカーに表示したいモデルにチェックを入れます。\n[モデルの管理](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "チャットのタイトル、コミット メッセージ、インライン チャットにOmniRouteを使う",
-  "walkthrough.utility.description": "チャットのタイトル、コミット メッセージ、インライン チャットは、それぞれ専用のモデル設定を使用します。これらもゲートウェイ上で実行するには、OmniRouteのモデルを指定してください。\n[設定を開く](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "チャットのタイトル、コミット メッセージ、インライン チャットは、それぞれ専用のモデル設定を使用します。これらもゲートウェイ上で実行するには、OmniRouteのモデルを指定してください。\n[設定を開く](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "短い Copilot ピッカーに残すモデル ID。コンボと一緒に表示されます。"
 }

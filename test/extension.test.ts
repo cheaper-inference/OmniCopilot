@@ -937,6 +937,19 @@ describe("the panel's model count and its refreshes", () => {
     ext.dispose();
   });
 
+  it("lists every model in the panel and keeps only favorites in the picker", async () => {
+    const { ext, statuses, ready, pickerListing } = open({ favoriteModels: ["a/two"] });
+    await settle();
+    void ready();
+    await settle(100);
+    const status = lastStatus(statuses) as { models?: Array<{ id: string; name: string; favorite: boolean }> };
+    expect(status.models?.map((model) => model.id)).toEqual(["a/one", "a/two", "b/three"]);
+    expect(status.models?.find((model) => model.id === "a/two")?.favorite).toBe(true);
+    const picker = await pickerListing();
+    expect((picker as Array<{ id: string }>).map((model) => model.id)).toEqual(["a/two"]);
+    ext.dispose();
+  });
+
   it("does not refresh while hidden, and does once it is visible again", async () => {
     const { ext, view, statuses, configurationChanged, becameVisible } = open();
     await settle();

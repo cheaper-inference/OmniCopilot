@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "Vybrat modely",
   "walkthrough.pickModel.description": "Otevřete \"Spravovat modely\", zvolte OmniRoute a zaškrtněte modely, které chcete mít ve výběru modelů v chatu.\n[Spravovat modely](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Používat OmniRoute pro názvy, zprávy commitů a chat v editoru",
-  "walkthrough.utility.description": "Názvy chatů, zprávy commitů a chat v editoru používají vlastní nastavení modelů. Nasměrujte je na model OmniRoute, aby běžely také přes vaši bránu.\n[Otevřít nastavení](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "Názvy chatů, zprávy commitů a chat v editoru používají vlastní nastavení modelů. Nasměrujte je na model OmniRoute, aby běžely také přes vaši bránu.\n[Otevřít nastavení](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "Identifikátory modelů ponechané v krátkém výběru Copilotu spolu s komby."
 }

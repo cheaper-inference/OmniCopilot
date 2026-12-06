@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "Model menghantar panggilan alat dengan argumen yang tidak sah.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "Model telah menggunakan keseluruhan had outputnya sebelum menulis jawapan. Tingkatkan omnicopilot.maxOutputTokens atau turunkan usaha berfikir.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Kunci API ruang kerja ini akan diberikan kepada {0}, yang konfigurasinya dikongsi oleh semua projek anda.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Kunci API yang disimpan belum diluluskan untuk {0} dan tidak dihantar ke pelayan itu. Tekan butang Simpan & Uji untuk menggunakannya di sini."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Kunci API yang disimpan belum diluluskan untuk {0} dan tidak dihantar ke pelayan itu. Tekan butang Simpan & Uji untuk menggunakannya di sini.",
+  "Search models": "Cari model",
+  "vendor or model": "pembekal atau model"
 }

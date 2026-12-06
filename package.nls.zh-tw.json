@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "挑選模型",
   "walkthrough.pickModel.description": "開啟「管理模型」，選擇 OmniRoute，並勾選要在聊天模型選擇器中使用的模型。\n[管理模型](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "將 OmniRoute 用於聊天標題、提交訊息和內嵌聊天",
-  "walkthrough.utility.description": "聊天標題、提交訊息和內嵌聊天使用各自的模型設定。將它們指向 OmniRoute 模型，即可讓這些功能也在您的閘道上執行。\n[開啟設定](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "聊天標題、提交訊息和內嵌聊天使用各自的模型設定。將它們指向 OmniRoute 模型，即可讓這些功能也在您的閘道上執行。\n[開啟設定](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "保留在較短的 Copilot 選擇器中的模型編號，與組合一起顯示。"
 }

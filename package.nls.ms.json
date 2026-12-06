@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "Pilih model anda",
   "walkthrough.pickModel.description": "Buka Urus Model, pilih OmniRoute dan tandakan model yang anda mahu dalam pemilih model sembang.\n[Urus Model](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Gunakan OmniRoute untuk tajuk sembang, mesej commit dan sembang sebaris",
-  "walkthrough.utility.description": "Tajuk sembang, mesej commit dan sembang sebaris menggunakan tetapan model masing-masing. Halakan ke model OmniRoute supaya semuanya turut berjalan pada gateway anda.\n[Buka Tetapan](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "Tajuk sembang, mesej commit dan sembang sebaris menggunakan tetapan model masing-masing. Halakan ke model OmniRoute supaya semuanya turut berjalan pada gateway anda.\n[Buka Tetapan](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "ID model yang kekal dalam pemilih pendek Copilot, bersama kombo."
 }

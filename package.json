@@ -311,6 +311,16 @@
           "scope": "application",
           "order": 12,
           "description": "%cfg.sendProjectName%"
+        },
+        "omnicopilot.favoriteModels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "order": 13,
+          "description": "%cfg.favoriteModels%"
         }
       }
     }

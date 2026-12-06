@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comboDetail, comboSummary, comboSummaryMarkdown, describeModel, priceLabel } from "../src/modelInfo";
+import { comboDetail, comboSummary, comboSummaryMarkdown, describeModel, priceLabel, shortPickerModels, sortedPickerModels, toggleFavorite } from "../src/modelInfo";
 import type { OmniRouteCombo, OmniRouteModel } from "../src/types";
 
 const cfg = { maxOutputTokens: 16_384, defaultContextLength: 128_000 };
@@ -52,6 +52,80 @@ describe("describeModel", () => {
   it("falls back to the next name when one is left empty once it is made plain", () => {
     expect(describeModel({ id: "x/y", display_name: "\u0007\u0000", name: "Y Pro" }, cfg).name).toBe("Y Pro");
     expect(describeModel({ id: "x/y", name: "\u0007" }, cfg).name).toBe("x/y");
+  });
+
+  it("prefixes a model with its vendor", () => {
+    expect(describeModel({ id: "deepseek/deepseek-v4", owned_by: "deepseek", name: "DeepSeek V4" }, cfg).name).toBe(
+      "deepseek · DeepSeek V4"
+    );
+  });
+
+  it("keeps a combo name without a vendor prefix", () => {
+    expect(describeModel({ id: "daily", owned_by: "combo", name: "daily" }, cfg).name).toBe("daily");
+  });
+
+  it("does not repeat a vendor the id already states", () => {
+    expect(describeModel({ id: "deepseek/deepseek-v4", owned_by: "deepseek" }, cfg).name).toBe("deepseek/deepseek-v4");
+  });
+
+  it("omits an empty vendor", () => {
+    expect(describeModel({ id: "x/y", owned_by: "  ", name: "Y Pro" }, cfg).name).toBe("Y Pro");
+  });
+
+  it("caps the vendor and model together", () => {
+    expect(Array.from(describeModel({ id: "v/x", owned_by: "victor", name: "n".repeat(80) }, cfg).name).length).toBeLessThanOrEqual(81);
+  });
+
+  it("keeps a control-only id plain", () => {
+    expect(describeModel({ id: "\u0000" }, cfg).name).toBe("");
+  });
+
+  it("sorts by the shown name and vendor", () => {
+    expect(
+      sortedPickerModels([
+        { id: "z/a", owned_by: "zeta", name: "A" },
+        { id: "a/z", owned_by: "alpha", name: "Z" },
+        { id: "combo-z", owned_by: "combo", display_name: "Zulu" },
+        { id: "combo-a", owned_by: "combo", display_name: "Alpha" },
+      ]).map((model) => model.id)
+    ).toEqual(["combo-a", "combo-z", "a/z", "z/a"]);
+  });
+
+  it("keeps a padded combo in the short picker", () => {
+    expect(shortPickerModels([{ id: "daily", owned_by: " Combo " }, { id: "other", owned_by: "qwen" }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
+  });
+
+  it("toggles one favorite and keeps the others", () => {
+    expect(toggleFavorite(["a", "b"], "a")).toEqual(["b"]);
+    expect(toggleFavorite(["a"], "b")).toEqual(["a", "b"]);
+  });
+
+  it("sorts combos before vendors and vendors by name", () => {
+    expect(
+      sortedPickerModels([
+        { id: "q/z", owned_by: "qwen", name: "Z" },
+        { id: "daily", owned_by: "combo", name: "daily" },
+        { id: "d/a", owned_by: "deepseek", name: "A" },
+      ]).map((model) => model.id)
+    ).toEqual(["daily", "d/a", "q/z"]);
+  });
+
+  it("keeps only combos and favorites in the short picker", () => {
+    expect(
+      shortPickerModels(
+        [
+          { id: "daily", owned_by: "combo" },
+          { id: "d/a", owned_by: "deepseek" },
+          { id: "q/z", owned_by: "qwen" },
+        ],
+        ["q/z"]
+      ).map((model) => model.id)
+    ).toEqual(["daily", "q/z"]);
+  });
+
+  it("toggles a favorite without duplicates", () => {
+    expect(toggleFavorite([], "q/z")).toEqual(["q/z"]);
+    expect(toggleFavorite(["q/z"], "q/z")).toEqual([]);
   });
 
   it("uses the default context length when the catalog omits it", () => {

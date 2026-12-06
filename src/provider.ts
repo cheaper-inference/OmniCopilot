@@ -11,6 +11,7 @@ import {
   describeModel,
   plainModelText,
   priceLabel,
+  shortPickerModels,
 } from "./modelInfo";
 import {
   buildEffortSchema,
@@ -253,6 +254,7 @@ export class OmniRouteChatProvider
     token: vscode.CancellationToken
   ): Promise<OmniModelInfo[]> {
     const generation = this.refreshGeneration;
+    const favorites = getConfig().get<string[]>("favoriteModels", []);
     const listed = this.listModels(options, token).then((listing) => {
       if (generation === this.refreshGeneration && !token.isCancellationRequested) {
         this.hostListingOk = listing.ok;
@@ -264,7 +266,7 @@ export class OmniRouteChatProvider
     void entry.done.then(() => {
       if (this.hostListingUnderWay === entry) this.hostListingUnderWay = undefined;
     });
-    return (await listed).infos;
+    return shortPickerModels((await listed).infos, Array.isArray(favorites) ? favorites : []);
   }
 
   /**
@@ -449,7 +451,7 @@ export class OmniRouteChatProvider
       infos.push({
         id: model.id,
         name: described.name,
-        family: model.owned_by || "omniroute",
+        family: typeof model.owned_by === "string" ? model.owned_by : "omniroute",
         version: "1.0.0",
         detail:
           model.owned_by === "combo"

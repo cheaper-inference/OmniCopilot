@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "तुमची मॉडेल निवडा",
   "walkthrough.pickModel.description": "\"मॉडेल व्यवस्थापित करा\" उघडा, OmniRoute निवडा आणि चॅट मॉडेल पिकरमध्ये हवी असलेली मॉडेल टिक करा.\n[मॉडेल व्यवस्थापित करा](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "शीर्षके, कमिट संदेश आणि इनलाइन चॅटसाठी OmniRoute वापरा",
-  "walkthrough.utility.description": "चॅट शीर्षके, कमिट संदेश आणि इनलाइन चॅट स्वतःच्या वेगळ्या मॉडेल सेटिंग्ज वापरतात. त्यांना OmniRoute मॉडेलकडे निर्देशित करा, म्हणजे तेही तुमच्या गेटवेवर चालतील.\n[सेटिंग्ज उघडा](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "चॅट शीर्षके, कमिट संदेश आणि इनलाइन चॅट स्वतःच्या वेगळ्या मॉडेल सेटिंग्ज वापरतात. त्यांना OmniRoute मॉडेलकडे निर्देशित करा, म्हणजे तेही तुमच्या गेटवेवर चालतील.\n[सेटिंग्ज उघडा](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "छोट्या Copilot निवडकात कॉम्बोसह ठेवलेले मॉडेल ओळखक्रमांक."
 }

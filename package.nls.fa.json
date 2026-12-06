@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "مدل‌های خود را انتخاب کنید",
   "walkthrough.pickModel.description": "مدیریت مدل‌ها را باز کنید، OmniRoute را انتخاب کنید و مدل‌هایی را که می‌خواهید در انتخابگر مدل گفتگو باشند علامت بزنید.\n[مدیریت مدل‌ها](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "استفاده از OmniRoute برای عنوان‌ها، پیام‌های کامیت و گفتگوی درون‌خطی",
-  "walkthrough.utility.description": "عنوان‌های گفتگو، پیام‌های کامیت و گفتگوی درون‌خطی تنظیمات مدل مخصوص خودشان را دارند. آن‌ها را به یک مدل OmniRoute اشاره دهید تا این‌ها هم روی دروازهٔ شما اجرا شوند.\n[باز کردن تنظیمات](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "عنوان‌های گفتگو، پیام‌های کامیت و گفتگوی درون‌خطی تنظیمات مدل مخصوص خودشان را دارند. آن‌ها را به یک مدل OmniRoute اشاره دهید تا این‌ها هم روی دروازهٔ شما اجرا شوند.\n[باز کردن تنظیمات](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "شناسه‌های مدل که همراه با ترکیب‌ها در انتخاب‌گر کوتاه Copilot می‌مانند."
 }

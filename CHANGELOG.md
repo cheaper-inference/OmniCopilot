@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **A short model picker.** Combos stay listed. Star a model in the OmniRoute panel to keep it in the picker too. With no favorites, every model stays listed.
+- **Search and favorites in the OmniRoute panel.** The panel lists every model, filters by name, and toggles a favorite without shortening its own list.
+
 ## 1.5.3
 
 A packaging-only release. The extension's code is the same as in 1.5.2.

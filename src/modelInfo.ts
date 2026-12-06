@@ -58,11 +58,57 @@ export function describeModel(model: OmniRouteModel, cfg: ModelShapingConfig): M
 /** The name the picker shows: the display name, else the name, else the id, the first
  * that is not empty once made plain (see `plainName`). */
 function pickerName(model: OmniRouteModel): string {
+  let plain = "";
   for (const candidate of [model.display_name, model.name, model.id]) {
-    const plain = typeof candidate === "string" ? plainName(candidate) : "";
-    if (plain) return plain;
+    plain = typeof candidate === "string" ? plainName(candidate) : "";
+    if (plain) break;
   }
-  return model.id;
+  const vendor = typeof model.owned_by === "string" ? plainName(model.owned_by) : "";
+  if (!vendor || vendor.toLowerCase() === "combo") return plain;
+  const head = plain.toLowerCase();
+  const mark = vendor.toLowerCase();
+  if (head === mark || head.startsWith(`${mark}/`)) return plain;
+  return plainName(`${vendor} · ${plain}`);
+}
+
+function vendorOf(model: OmniRouteModel | { family?: string }): string {
+  const family = "family" in model && typeof model.family === "string" ? model.family : "owned_by" in model && typeof model.owned_by === "string" ? model.owned_by : "";
+  return family.trim().toLowerCase();
+}
+
+function isCombo(model: OmniRouteModel | { family?: string }): boolean {
+  return vendorOf(model) === "combo";
+}
+
+function pickerRank(model: OmniRouteModel | { family?: string; name?: string; id?: string }): [number, string, string] {
+  const name = "owned_by" in model ? pickerName(model).toLowerCase() : (model.name ?? model.id ?? "").toLowerCase();
+  return [isCombo(model) ? 0 : 1, vendorOf(model), name];
+}
+
+export function sortedPickerModels<T extends OmniRouteModel | { family?: string; name?: string; id?: string; omniModelId?: string }>(
+  models: readonly T[]
+): T[] {
+  return [...models].sort((left, right) => {
+    const a = pickerRank(left);
+    const b = pickerRank(right);
+    return a[0] - b[0] || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]);
+  });
+}
+
+export function shortPickerModels<T extends OmniRouteModel | { family?: string; name?: string; id?: string; omniModelId?: string }>(
+  models: readonly T[],
+  favorites: readonly string[]
+): T[] {
+  const ids = new Set(models.map((model) => ("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? "")));
+  const kept = new Set(favorites.filter((id) => ids.has(id) && !models.some((model) => isCombo(model) && (("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id) === id))));
+  const visible = kept.size === 0
+    ? models
+    : models.filter((model) => isCombo(model) || kept.has("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? ""));
+  return sortedPickerModels(visible);
+}
+
+export function toggleFavorite(favorites: readonly string[], id: string): string[] {
+  return favorites.includes(id) ? favorites.filter((item) => item !== id) : [...favorites, id];
 }
 
 /** Server text for the picker's name: trimmed, and otherwise unchanged when it is already

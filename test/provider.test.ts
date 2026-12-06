@@ -736,6 +736,42 @@ describe("provider catalog", () => {
     expect(info.maxInputTokens).toBe(150_000);
   });
 
+  it("keeps only combos and favorites in the picker", async () => {
+    fetchMock.mockImplementation(async () =>
+      catalog([
+        { id: "daily", owned_by: "combo", name: "daily" },
+        { id: "deepseek/v4", owned_by: "deepseek", name: "DeepSeek V4" },
+        { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
+      ])
+    );
+    const { provider, token } = makeProvider({ config: { favoriteModels: ["qwen/coder"] } });
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);
+    const listing = await provider.currentListing();
+    expect(listing.infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
+  });
+
+  it("keeps the full picker when the only favorite is a combo or a missing model", async () => {
+    fetchMock.mockImplementation(async () =>
+      catalog([
+        { id: "daily", owned_by: "combo", name: "daily" },
+        { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
+      ])
+    );
+    for (const favoriteModels of [["daily"], ["gone/model"]]) {
+      const { provider, token } = makeProvider({ config: { favoriteModels } });
+      const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+      expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);
+    }
+  });
+
+  it("keeps a non-string owner from breaking the picker", async () => {
+    fetchMock.mockImplementation(async () => catalog([{ id: "plain", owned_by: 42 as never, name: "Plain" }]));
+    const { provider, token } = makeProvider({ config: { favoriteModels: ["plain"] } });
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => info.id)).toEqual(["plain"]);
+  });
+
   it("keeps half of a small context window for the prompt", async () => {
     fetchMock.mockImplementation(async () => catalog([{ id: "tiny", context_length: 8_192 }]));
     const { provider, token } = makeProvider();

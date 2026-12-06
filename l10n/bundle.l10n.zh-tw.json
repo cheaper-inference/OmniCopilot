@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "模型傳送的工具呼叫含有無效的引數。",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "模型在寫出回應之前就用完了全部輸出上限。請調高 omnicopilot.maxOutputTokens，或降低思考強度。",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "此工作區的 API 金鑰將交給 {0}，其設定由您所有的專案共用。",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "已儲存的 API 金鑰尚未核准用於 {0}，不會傳送到該伺服器。按一下「儲存並測試」即可在此使用。"
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "已儲存的 API 金鑰尚未核准用於 {0}，不會傳送到該伺服器。按一下「儲存並測試」即可在此使用。",
+  "Search models": "搜尋模型",
+  "vendor or model": "供應商或模型"
 }

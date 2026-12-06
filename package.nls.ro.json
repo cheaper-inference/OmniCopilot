@@ -40,5 +40,6 @@
   "walkthrough.pickModel.title": "Alegerea modelelor",
   "walkthrough.pickModel.description": "Deschideți \"Gestionare modele\", alegeți OmniRoute și bifați modelele dorite în selectorul de modele din chat.\n[Gestionare modele](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Folosirea OmniRoute pentru titluri, mesaje de commit și chatul din editor",
-  "walkthrough.utility.description": "Titlurile chaturilor, mesajele de commit și chatul din editor folosesc propriile setări de model. Îndreptați-le către un model OmniRoute pentru ca și acestea să ruleze prin gateway-ul dvs.\n[Deschidere setări](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
+  "walkthrough.utility.description": "Titlurile chaturilor, mesajele de commit și chatul din editor folosesc propriile setări de model. Îndreptați-le către un model OmniRoute pentru ca și acestea să ruleze prin gateway-ul dvs.\n[Deschidere setări](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
+  "cfg.favoriteModels": "Identificatorii modelelor păstrate în selectorul scurt Copilot, alături de combo-uri."
 }

@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "The model sent a tool call with invalid arguments.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.",
+  "Search models": "Search models",
+  "vendor or model": "vendor or model"
 }
