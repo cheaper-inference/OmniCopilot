@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "O modelo enviou uma chamada a uma ferramenta com argumentos inválidos.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "O modelo usou todo o seu limite de saída antes de escrever uma resposta. Aumente omnicopilot.maxOutputTokens ou reduza o esforço de raciocínio.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "A chave de API desta área de trabalho será entregue a {0}, cuja configuração é partilhada por todos os seus projetos.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "A chave de API guardada não está aprovada para {0} e não é enviada para esse servidor. Clique em \"Guardar e Testar\" para a utilizar aqui."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "A chave de API guardada não está aprovada para {0} e não é enviada para esse servidor. Clique em \"Guardar e Testar\" para a utilizar aqui.",
+  "Search models": "Pesquisar modelos",
+  "model name": "nome do modelo"
 }

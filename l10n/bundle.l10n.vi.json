@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "Mô hình đã gửi một lệnh gọi công cụ có đối số không hợp lệ.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "Mô hình đã dùng hết giới hạn đầu ra trước khi viết câu trả lời. Hãy tăng omnicopilot.maxOutputTokens hoặc giảm mức độ tư duy.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Khóa API của không gian làm việc này sẽ được chuyển cho {0}, có cấu hình được dùng chung cho mọi dự án của bạn.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Khóa API đã lưu chưa được chấp thuận cho {0} và không được gửi đến máy chủ đó. Nhấn nút Lưu và kiểm tra để dùng tại đây."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Khóa API đã lưu chưa được chấp thuận cho {0} và không được gửi đến máy chủ đó. Nhấn nút Lưu và kiểm tra để dùng tại đây.",
+  "Search models": "Tìm mô hình",
+  "model name": "tên mô hình"
 }

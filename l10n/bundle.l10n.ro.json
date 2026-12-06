@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "Modelul a trimis un apel de instrument cu argumente nevalide.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "Modelul și-a folosit întreaga limită de ieșire înainte de a scrie un răspuns. Măriți valoarea omnicopilot.maxOutputTokens sau reduceți efortul de raționament.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Cheia API a acestui spațiu de lucru va fi transmisă instrumentului {0}, a cărui configurație este partajată de toate proiectele dvs.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Cheia API stocată nu este aprobată pentru {0} și nu este trimisă către acest server. Apăsați \"Salvare și testare\" pentru a o folosi aici."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Cheia API stocată nu este aprobată pentru {0} și nu este trimisă către acest server. Apăsați \"Salvare și testare\" pentru a o folosi aici.",
+  "Search models": "Caută modele",
+  "model name": "numele modelului"
 }

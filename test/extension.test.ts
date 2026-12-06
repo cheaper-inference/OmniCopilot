@@ -937,6 +937,21 @@ describe("the panel's model count and its refreshes", () => {
     ext.dispose();
   });
 
+  it("lists every chat model in the panel and returns them to the picker in server order", async () => {
+    const { ext, statuses, ready, pickerListing } = open();
+    await settle();
+    void ready();
+    await settle(100);
+    expect(lastStatus(statuses)?.models).toStrictEqual([
+      { id: "a/one", name: "a/one" },
+      { id: "a/two", name: "a/two" },
+      { id: "b/three", name: "b/three" },
+    ]);
+    const picker = (await pickerListing()) as Array<{ id: string }> | undefined;
+    expect(picker?.map((model) => model.id)).toEqual(["a/one", "a/two", "b/three"]);
+    ext.dispose();
+  });
+
   it("does not refresh while hidden, and does once it is visible again", async () => {
     const { ext, view, statuses, configurationChanged, becameVisible } = open();
     await settle();

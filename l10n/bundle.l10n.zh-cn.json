@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "模型发送的工具调用包含无效参数。",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "模型在写出回答之前就用完了全部输出上限。请调高 omnicopilot.maxOutputTokens，或降低思考强度。",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "此工作区的 API 密钥将交给 {0}，其配置由你的所有项目共用。",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "已存储的 API 密钥未获批准用于 {0}，不会发送到该服务器。单击“保存并测试”即可在此处使用。"
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "已存储的 API 密钥未获批准用于 {0}，不会发送到该服务器。单击“保存并测试”即可在此处使用。",
+  "Search models": "搜索模型",
+  "model name": "模型名"
 }

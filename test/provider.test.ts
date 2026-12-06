@@ -736,6 +736,43 @@ describe("provider catalog", () => {
     expect(info.maxInputTokens).toBe(150_000);
   });
 
+  it("returns every model in server order", async () => {
+    fetchMock.mockImplementation(async () =>
+      catalog([
+        { id: "daily", owned_by: "combo", name: "daily" },
+        { id: "deepseek/v4", owned_by: "deepseek", name: "DeepSeek V4" },
+        { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
+      ])
+    );
+    const { provider, token } = makeProvider();
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
+    const listing = await provider.currentListing();
+    expect(listing.infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
+  });
+
+  it("keeps server order and uses the omniroute family for an empty owner", async () => {
+    fetchMock.mockImplementation(async () =>
+      catalog([
+        { id: "z/last", owned_by: "", name: "Last" },
+        { id: "a/first", owned_by: "alpha", name: "First" },
+      ])
+    );
+    const { provider, token } = makeProvider();
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => [info.id, info.family])).toEqual([
+      ["z/last", "omniroute"],
+      ["a/first", "alpha"],
+    ]);
+  });
+
+  it("uses the omniroute family for a non-string owner", async () => {
+    fetchMock.mockImplementation(async () => catalog([{ id: "plain", owned_by: 42 as never, name: "Plain" }]));
+    const { provider, token } = makeProvider();
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => [info.id, info.family])).toEqual([["plain", "omniroute"]]);
+  });
+
   it("keeps half of a small context window for the prompt", async () => {
     fetchMock.mockImplementation(async () => catalog([{ id: "tiny", context_length: 8_192 }]));
     const { provider, token } = makeProvider();

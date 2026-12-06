@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "Het model heeft een aanroep van een hulpprogramma met ongeldige argumenten verzonden.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "Het model heeft zijn volledige uitvoerlimiet gebruikt voordat het een antwoord schreef. Verhoog omnicopilot.maxOutputTokens of verlaag de denkinspanning.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "De API-sleutel van deze werkruimte wordt doorgegeven aan {0}, waarvan de configuratie door al uw projecten wordt gedeeld.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "De opgeslagen API-sleutel is niet goedgekeurd voor {0} en wordt niet naar die server verstuurd. Kies \"Opslaan en testen\" om hem hier te gebruiken."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "De opgeslagen API-sleutel is niet goedgekeurd voor {0} en wordt niet naar die server verstuurd. Kies \"Opslaan en testen\" om hem hier te gebruiken.",
+  "Search models": "Modellen zoeken",
+  "model name": "modelnaam"
 }

@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "Model, geçersiz bağımsız değişkenlerle bir araç çağrısı gönderdi.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "Model, bir yanıt yazmadan önce tüm çıktı sınırını kullandı. omnicopilot.maxOutputTokens değerini artırın veya akıl yürütme çabasını azaltın.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Bu çalışma alanının API anahtarı, yapılandırması tüm projelerinizin paylaştığı {0} aracına verilecek.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Saklanan API anahtarı {0} için onaylanmamış; bu sunucuya gönderilmiyor. Burada kullanmak için \"Kaydet ve Sına\" düğmesine basın."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Saklanan API anahtarı {0} için onaylanmamış; bu sunucuya gönderilmiyor. Burada kullanmak için \"Kaydet ve Sına\" düğmesine basın.",
+  "Search models": "Modelleri ara",
+  "model name": "model adı"
 }

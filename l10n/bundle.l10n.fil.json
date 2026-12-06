@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "Nagpadala ang model ng tool call na may di-wastong mga argument.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "Naubos ng model ang buong output limit nito bago ito makasulat ng sagot. Taasan ang omnicopilot.maxOutputTokens o ibaba ang antas ng pag-iisip.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Ibibigay ang API key ng workspace na ito sa {0}, na ang configuration ay ibinabahagi ng lahat ng iyong proyekto.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Ang nakaimbak na API key ay hindi aprubado para sa {0} at hindi ipinapadala roon. Pindutin ang button na I-save at Subukan para magamit ito rito."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Ang nakaimbak na API key ay hindi aprubado para sa {0} at hindi ipinapadala roon. Pindutin ang button na I-save at Subukan para magamit ito rito.",
+  "Search models": "Maghanap ng mga modelo",
+  "model name": "pangalan ng modelo"
 }

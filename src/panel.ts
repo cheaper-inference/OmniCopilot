@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import * as vscode from "vscode";
+import { AGENTS_WINDOW_ID_SUFFIX } from "./agentsWindow";
 import { DEFAULT_BASE_URL, OmniRouteClient, serverRootUrl } from "./client";
 import {
   clearApiKey,
@@ -35,6 +36,7 @@ interface PanelStatus {
   urlNote?: string;
   /** OmniCopilot #8 — the key's own spend. Omitted (not null) when offline. */
   usage?: UsageView;
+  models?: Array<{ id: string; name: string }>;
 }
 
 /** Sent instead of a status when building it failed. */
@@ -255,6 +257,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
     let modelCount: number | null = null;
     let detail: string | undefined = keyWithheldMessage(connection);
     let usage: UsageView | undefined;
+    let models: PanelStatus["models"];
     if (!probe.ok) {
       const why = formatExplanation(describeProbeFailure(url, probe, PROBE_TIMEOUT_MS));
       detail = detail ? `${detail}\n${why}` : why;
@@ -267,6 +270,9 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
         const listing = await this.currentListing();
         if (listing.ok) {
           modelCount = listing.count;
+          models = listing.infos
+            .filter((info) => !info.id.endsWith(AGENTS_WINDOW_ID_SUFFIX))
+            .map((info) => ({ id: info.omniModelId, name: info.name }));
         } else if (listing.failure?.message) {
           detail = detail ? `${detail} ${listing.failure.message}` : listing.failure.message;
         }
@@ -302,6 +308,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
           )
         : undefined,
       usage,
+      models,
     };
   }
 
@@ -329,6 +336,8 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
       offline: t("Offline — server unreachable"),
       statusFailed: t("Could not read the connection status."),
       linkRefresh: t("Refresh models in the picker"),
+      searchModels: t("Search models"),
+      searchPlaceholder: t("model name"),
       linkDashboard: t("Open OmniRoute dashboard"),
       linkCli: t("Configure a coding CLI (Codex, Claude Code…)"),
       linkInstall: t("Install OmniRoute"),
@@ -409,6 +418,8 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
     background: transparent; border: none; border-radius: 3px; padding: 5px 2px;
     font-family: inherit; font-size: 12.5px; color: var(--omni-link); }
   button.link:hover { background: transparent; text-decoration: underline; }
+  .model-list { max-height: 240px; overflow: auto; margin: 4px 0 12px; }
+  .model-row { padding: 5px 2px; font-size: 12.5px; color: var(--vscode-foreground); }
   .badge { font-weight: 600; }
   .warn { color: var(--omni-warn); font-size: 11.5px; margin-top: 8px; word-break: break-word; white-space: pre-line; }
   label.check { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 11.5px;
@@ -457,6 +468,10 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
     <div id="usageBody" class="muted"></div>
   </div>
 
+  <label for="modelSearch">${H.searchModels}</label>
+  <input id="modelSearch" type="text" placeholder="${H.searchPlaceholder}" />
+  <div id="models" class="model-list"></div>
+
   <div class="links">
     <button type="button" class="link" data-cmd="omnicopilot.refreshModels">↻ ${H.linkRefresh}</button>
     <button type="button" class="link" data-cmd="omnicopilot.openDashboard">▤ ${H.linkDashboard}</button>
@@ -502,6 +517,21 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
       $("statusText").textContent = S.testing;
     });
     $("clearKey").addEventListener("click", () => vscodeApi.postMessage({ type: "clearKey" }));
+    let listedModels = [];
+    function drawModels(models) {
+      if (models) listedModels = models;
+      const query = $("modelSearch").value.trim().toLowerCase();
+      const root = $("models");
+      root.textContent = "";
+      for (const model of listedModels) {
+        if (query && !String(model.name).toLowerCase().includes(query)) continue;
+        const row = document.createElement("div");
+        row.className = "model-row";
+        row.textContent = model.name;
+        root.append(row);
+      }
+    }
+    $("modelSearch").addEventListener("input", () => drawModels());
     document.querySelectorAll("button.link").forEach((el) =>
       el.addEventListener("click", () => vscodeApi.postMessage({ type: "action", command: el.dataset.cmd }))
     );
@@ -531,6 +561,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
         return;
       }
       if (msg.type !== "status") return;
+      drawModels(msg.models);
       $("dot").className = "dot" + (msg.online ? " on" : "");
       $("url").value = nextUrlFieldValue({
         current: $("url").value,

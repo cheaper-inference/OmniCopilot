@@ -100,5 +100,7 @@
   "The model sent a tool call with invalid arguments.": "مدل یک فراخوانی ابزار با آرگومان‌های نامعتبر ارسال کرد.",
   "The model used its whole output limit before it wrote an answer. Raise omnicopilot.maxOutputTokens or lower the thinking effort.": "مدل پیش از نوشتن پاسخ، کل سقف خروجی خود را مصرف کرد. مقدار تنظیم omnicopilot.maxOutputTokens را افزایش دهید یا تلاش تفکر را کاهش دهید.",
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "کلید API این فضای کار به ابزار {0} داده خواهد شد؛ پیکربندی این ابزار میان همه پروژه‌های شما مشترک است.",
-  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "کلید API ذخیره‌شده برای {0} تأیید نشده است و به آن ارسال نمی‌شود. برای استفاده از آن در اینجا، \"ذخیره و آزمایش\" را بزنید."
+  "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "کلید API ذخیره‌شده برای {0} تأیید نشده است و به آن ارسال نمی‌شود. برای استفاده از آن در اینجا، \"ذخیره و آزمایش\" را بزنید.",
+  "Search models": "جستجوی مدل‌ها",
+  "model name": "نام مدل"
 }

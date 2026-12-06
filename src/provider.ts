@@ -449,7 +449,7 @@ export class OmniRouteChatProvider
       infos.push({
         id: model.id,
         name: described.name,
-        family: model.owned_by || "omniroute",
+        family: typeof model.owned_by === "string" && model.owned_by ? model.owned_by : "omniroute",
         version: "1.0.0",
         detail:
           model.owned_by === "combo"
