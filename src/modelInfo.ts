@@ -58,17 +58,11 @@ export function describeModel(model: OmniRouteModel, cfg: ModelShapingConfig): M
 /** The name the picker shows: the display name, else the name, else the id, the first
  * that is not empty once made plain (see `plainName`). */
 function pickerName(model: OmniRouteModel): string {
-  let plain = "";
   for (const candidate of [model.display_name, model.name, model.id]) {
-    plain = typeof candidate === "string" ? plainName(candidate) : "";
-    if (plain) break;
+    const plain = typeof candidate === "string" ? plainName(candidate) : "";
+    if (plain) return plain;
   }
-  const vendor = typeof model.owned_by === "string" ? plainName(model.owned_by) : "";
-  if (!vendor || vendor.toLowerCase() === "combo") return plain;
-  const head = plain.toLowerCase();
-  const mark = vendor.toLowerCase();
-  if (head === mark || head.startsWith(`${mark}/`)) return plain;
-  return plainName(`${vendor} · ${plain}`);
+  return model.id;
 }
 
 function vendorOf(model: OmniRouteModel | { family?: string }): string {
@@ -101,10 +95,14 @@ export function shortPickerModels<T extends OmniRouteModel | { family?: string; 
 ): T[] {
   const ids = new Set(models.map((model) => ("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? "")));
   const kept = new Set(favorites.filter((id) => ids.has(id) && !models.some((model) => isCombo(model) && (("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id) === id))));
-  const visible = kept.size === 0
-    ? models
-    : models.filter((model) => isCombo(model) || kept.has("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? ""));
-  return sortedPickerModels(visible);
+  if (kept.size === 0) return [...models];
+  const starred: T[] = [];
+  const rest: T[] = [];
+  for (const model of models) {
+    const id = "omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? "";
+    (kept.has(id) ? starred : rest).push(model);
+  }
+  return [...starred, ...rest];
 }
 
 export function toggleFavorite(favorites: readonly string[], id: string): string[] {

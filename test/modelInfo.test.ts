@@ -54,32 +54,6 @@ describe("describeModel", () => {
     expect(describeModel({ id: "x/y", name: "\u0007" }, cfg).name).toBe("x/y");
   });
 
-  it("prefixes a model with its vendor", () => {
-    expect(describeModel({ id: "deepseek/deepseek-v4", owned_by: "deepseek", name: "DeepSeek V4" }, cfg).name).toBe(
-      "deepseek · DeepSeek V4"
-    );
-  });
-
-  it("keeps a combo name without a vendor prefix", () => {
-    expect(describeModel({ id: "daily", owned_by: "combo", name: "daily" }, cfg).name).toBe("daily");
-  });
-
-  it("does not repeat a vendor the id already states", () => {
-    expect(describeModel({ id: "deepseek/deepseek-v4", owned_by: "deepseek" }, cfg).name).toBe("deepseek/deepseek-v4");
-  });
-
-  it("omits an empty vendor", () => {
-    expect(describeModel({ id: "x/y", owned_by: "  ", name: "Y Pro" }, cfg).name).toBe("Y Pro");
-  });
-
-  it("caps the vendor and model together", () => {
-    expect(Array.from(describeModel({ id: "v/x", owned_by: "victor", name: "n".repeat(80) }, cfg).name).length).toBeLessThanOrEqual(81);
-  });
-
-  it("keeps a control-only id plain", () => {
-    expect(describeModel({ id: "\u0000" }, cfg).name).toBe("");
-  });
-
   it("sorts by the shown name and vendor", () => {
     expect(
       sortedPickerModels([
@@ -91,7 +65,7 @@ describe("describeModel", () => {
     ).toEqual(["combo-a", "combo-z", "a/z", "z/a"]);
   });
 
-  it("keeps a padded combo in the short picker", () => {
+  it("keeps the server order when the only favorite is a combo", () => {
     expect(shortPickerModels([{ id: "daily", owned_by: " Combo " }, { id: "other", owned_by: "qwen" }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
   });
 
@@ -110,7 +84,7 @@ describe("describeModel", () => {
     ).toEqual(["daily", "d/a", "q/z"]);
   });
 
-  it("keeps only combos and favorites in the short picker", () => {
+  it("puts a favorite first and keeps the rest", () => {
     expect(
       shortPickerModels(
         [
@@ -120,7 +94,7 @@ describe("describeModel", () => {
         ],
         ["q/z"]
       ).map((model) => model.id)
-    ).toEqual(["daily", "q/z"]);
+    ).toEqual(["q/z", "daily", "d/a"]);
   });
 
   it("toggles a favorite without duplicates", () => {

@@ -4,6 +4,6 @@
 2. Choose Manage Models, then OmniRoute.
 3. Tick the models to show.
 
-The picker shows combos, plus models starred in the OmniRoute panel. With no starred models it shows every model.
+The picker lists every model. A model starred in the OmniRoute panel sorts to the top. Manage Models still decides which models the picker shows.
 
 A combo appears as a single model and falls back between its providers on its own.

@@ -30,7 +30,7 @@
 
 ## Why this extension?
 
-- **Every model, one picker.** OmniRoute unifies hundreds of providers behind one endpoint. The picker shows combos, plus models you star in the OmniRoute panel. With no favorites, it shows every model.
+- **Every model, one picker.** OmniRoute unifies hundreds of providers (OpenAI-compatible, Anthropic, Gemini, Ollama, local, OAuth-based free tiers…) behind a single endpoint — **many of them free, and free forever**. Every model it serves shows up in your Copilot Chat model dropdown.
 - **Agent mode, tool calling, MCP, instructions — all of it still works.** This plugs into VS Code's native language-model provider API, so Copilot's entire stack now runs on the model *you* choose.
 - **Vision included.** Models flagged as vision-capable in the OmniRoute catalog accept image attachments directly in chat.
 - **Reasoning you can read.** Thinking models show their reasoning in the chat as it streams, above the answer.
@@ -67,7 +67,7 @@ Windsurf and VSCodium. Or grab the `.vsix` from the [releases](https://github.co
 2. Choose **Manage Models…** → **OmniRoute**
 3. Tick the models you want
 
-The picker stays short: it shows combos, plus any model you star in the OmniRoute panel. Search that panel and click a star to add or remove a favorite. With no favorites, the picker lists every model.
+The picker lists every model. Star a model in the OmniRoute panel and it sorts to the top. Search that panel and click a star to add or remove a favorite. Manage Models still decides which models the picker shows.
 
 That's it. If OmniRoute runs on the default `http://localhost:20128`, there is nothing to configure.
 

@@ -736,7 +736,7 @@ describe("provider catalog", () => {
     expect(info.maxInputTokens).toBe(150_000);
   });
 
-  it("keeps only combos and favorites in the picker", async () => {
+  it("puts a favorite first and keeps every model", async () => {
     fetchMock.mockImplementation(async () =>
       catalog([
         { id: "daily", owned_by: "combo", name: "daily" },
@@ -746,7 +746,7 @@ describe("provider catalog", () => {
     );
     const { provider, token } = makeProvider({ config: { favoriteModels: ["qwen/coder"] } });
     const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
-    expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);
+    expect(infos.map((info) => info.id)).toEqual(["qwen/coder", "daily", "deepseek/v4"]);
     const listing = await provider.currentListing();
     expect(listing.infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
   });
