@@ -105,6 +105,7 @@ type FakeNode = {
   id: string;
   children: unknown[];
   textContent: string;
+  _text: string;
   className: string;
   value: string;
   checked: boolean;
@@ -113,7 +114,8 @@ type FakeNode = {
   childElementCount: number;
   style: Record<string, string>;
   dataset: Record<string, string>;
-  addEventListener(): void;
+  listeners: Map<string, () => void>;
+  addEventListener(type: string, listener: () => void): void;
   setAttribute(): void;
   append(...nodes: unknown[]): void;
 };
@@ -129,14 +131,23 @@ function runPanelScript() {
     tag,
     id,
     children: [],
-    textContent: "",
+    _text: "",
+    get textContent() { return this._text; },
+    set textContent(value: string) {
+      this._text = value;
+      this.children = [];
+      this.childElementCount = 0;
+    },
     className: "",
     value: "",
     checked: false,
     childElementCount: 0,
     style: {},
     dataset: {},
-    addEventListener() {},
+    listeners: new Map<string, () => void>(),
+    addEventListener(type: string, listener: () => void) {
+      if (type === "input") this.listeners.set("input", listener);
+    },
     setAttribute() {},
     append(...nodes: unknown[]) {
       this.children.push(...nodes);
@@ -168,6 +179,28 @@ function runPanelScript() {
   });
   return { byId, created, deliver: (data: unknown) => onMessage?.({ data }) };
 }
+
+describe("panel script: model search", () => {
+  it("shows plain model names and filters them by name", () => {
+    const { byId, deliver } = runPanelScript();
+    deliver({
+      type: "status",
+      models: [
+        { id: "a", name: "Alpha" },
+        { id: "b", name: "Beta" },
+      ],
+    });
+    const models = byId.get("models")!;
+    expect(models.children).toMatchObject([
+      { tag: "div", className: "model-row", textContent: "Alpha" },
+      { tag: "div", className: "model-row", textContent: "Beta" },
+    ]);
+    const search = byId.get("modelSearch")!;
+    search.value = "bet";
+    search.listeners.get("input")?.();
+    expect(models.children).toMatchObject([{ tag: "div", className: "model-row", textContent: "Beta" }]);
+  });
+});
 
 describe("panel script: the footer credit", () => {
   afterEach(() => vi.restoreAllMocks());

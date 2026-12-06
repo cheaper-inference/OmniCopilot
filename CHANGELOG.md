@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **Model search in the OmniRoute panel.** The panel lists every model the server offers and
+  filters the list by name.
+
+### Fixed
+
+- **A model with an empty or invalid owner.** A catalog entry whose `owned_by` is empty or not
+  text is listed under the `omniroute` family.
+
 ## 1.5.3
 
 A packaging-only release. The extension's code is the same as in 1.5.2.
