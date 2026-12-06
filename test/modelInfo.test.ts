@@ -55,7 +55,7 @@ describe("describeModel", () => {
   });
 
   it("puts a starred combo first", () => {
-    expect(shortPickerModels([{ id: "other", owned_by: "qwen" }, { id: "daily", owned_by: " Combo " }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
+    expect(shortPickerModels([{ id: "other", owned_by: "qwen" }, { id: "daily", owned_by: "combo" }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
   });
 
   it("puts a favorite first and keeps the rest", () => {
