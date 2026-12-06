@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Tämän työtilan API-avain annetaan työkalulle {0}, jonka konfiguraation kaikki projektisi jakavat.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Tallennettu API-avain ei ole hyväksytty osoitteelle {0}, eikä sitä lähetetä sinne. Käytä sitä täällä painamalla \"Tallenna ja testaa\".",
   "Search models": "Hae malleja",
-  "vendor or model": "toimittaja tai malli"
+  "model name": "mallin nimi"
 }

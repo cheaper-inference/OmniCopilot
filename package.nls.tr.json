@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Modelleri Yönet ekranını açın, OmniRoute'u seçin ve sohbet model seçicisinde görmek istediğiniz modelleri işaretleyin.\n[Modelleri Yönet](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Başlıklar, commit iletileri ve satır içi sohbet için OmniRoute'u kullanın",
   "walkthrough.utility.description": "Sohbet başlıkları, commit iletileri ve satır içi sohbet kendi model ayarlarını kullanır. Bunların da ağ geçidinizde çalışması için onları bir OmniRoute modeline yönlendirin.\n[Ayarları Aç](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Kısa Copilot seçicisinde kombolarla birlikte tutulan model kimlikleri."
+  "cfg.favoriteModels": "Copilot seçicisinin en üstüne çıkan model kimlikleri."
 }

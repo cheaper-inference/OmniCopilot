@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Den här arbetsytans API-nyckel lämnas över till {0}, vars konfiguration delas av alla dina projekt.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Den lagrade API-nyckeln är inte godkänd för {0} och skickas inte till den servern. Klicka på \"Spara och testa\" för att använda den här.",
   "Search models": "Sök modeller",
-  "vendor or model": "leverantör eller modell"
+  "model name": "modellnamn"
 }

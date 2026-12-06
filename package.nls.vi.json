@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Mở Quản lý mô hình, chọn OmniRoute và đánh dấu các mô hình bạn muốn dùng trong bộ chọn mô hình của cuộc trò chuyện.\n[Quản lý mô hình](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Dùng OmniRoute cho tiêu đề cuộc trò chuyện, thông điệp commit và trò chuyện nội tuyến",
   "walkthrough.utility.description": "Tiêu đề cuộc trò chuyện, thông điệp commit và trò chuyện nội tuyến dùng cài đặt mô hình riêng. Hãy trỏ chúng đến một mô hình OmniRoute để chạy các tác vụ đó trên gateway của bạn.\n[Mở Cài đặt](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Mã mô hình được giữ trong bộ chọn ngắn của Copilot, cùng với các combo."
+  "cfg.favoriteModels": "Mã mô hình được đưa lên đầu bộ chọn Copilot."
 }

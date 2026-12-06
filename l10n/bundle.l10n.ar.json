@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "سيُسلَّم مفتاح API الخاص بمساحة العمل هذه إلى الأداة {0}، التي تشترك جميع مشاريعك في تكوينها.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "مفتاح API المخزّن غير معتمد لـ {0} ولا يُرسَل إليه. اضغط \"حفظ واختبار\" لاستخدامه هنا.",
   "Search models": "البحث عن النماذج",
-  "vendor or model": "المزود أو النموذج"
+  "model name": "اسم النموذج"
 }

@@ -65,36 +65,12 @@ function pickerName(model: OmniRouteModel): string {
   return model.id;
 }
 
-function vendorOf(model: OmniRouteModel | { family?: string }): string {
-  const family = "family" in model && typeof model.family === "string" ? model.family : "owned_by" in model && typeof model.owned_by === "string" ? model.owned_by : "";
-  return family.trim().toLowerCase();
-}
-
-function isCombo(model: OmniRouteModel | { family?: string }): boolean {
-  return vendorOf(model) === "combo";
-}
-
-function pickerRank(model: OmniRouteModel | { family?: string; name?: string; id?: string }): [number, string, string] {
-  const name = "owned_by" in model ? pickerName(model).toLowerCase() : (model.name ?? model.id ?? "").toLowerCase();
-  return [isCombo(model) ? 0 : 1, vendorOf(model), name];
-}
-
-export function sortedPickerModels<T extends OmniRouteModel | { family?: string; name?: string; id?: string; omniModelId?: string }>(
-  models: readonly T[]
-): T[] {
-  return [...models].sort((left, right) => {
-    const a = pickerRank(left);
-    const b = pickerRank(right);
-    return a[0] - b[0] || a[1].localeCompare(b[1]) || a[2].localeCompare(b[2]);
-  });
-}
-
 export function shortPickerModels<T extends OmniRouteModel | { family?: string; name?: string; id?: string; omniModelId?: string }>(
   models: readonly T[],
   favorites: readonly string[]
 ): T[] {
   const ids = new Set(models.map((model) => ("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? "")));
-  const kept = new Set(favorites.filter((id) => ids.has(id) && !models.some((model) => isCombo(model) && (("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id) === id))));
+  const kept = new Set(favorites.filter((id) => ids.has(id)));
   if (kept.size === 0) return [...models];
   const starred: T[] = [];
   const rest: T[] = [];

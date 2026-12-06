@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "এই ওয়ার্কস্পেসের API কী {0} টুলকে দেওয়া হবে, যার কনফিগারেশন আপনার সব প্রজেক্ট শেয়ার করে।",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "সংরক্ষিত API কী {0} সার্ভারের জন্য অনুমোদিত নয় এবং সেখানে পাঠানো হচ্ছে না। এখানে ব্যবহার করতে \"সংরক্ষণ ও পরীক্ষা\" চাপুন।",
   "Search models": "মডেল খুঁজুন",
-  "vendor or model": "সরবরাহকারী বা মডেল"
+  "model name": "মডেলের নাম"
 }

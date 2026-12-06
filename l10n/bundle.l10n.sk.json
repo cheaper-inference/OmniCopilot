@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Kľúč API tohto pracovného priestoru sa odovzdá nástroju {0}, ktorého konfiguráciu zdieľajú všetky vaše projekty.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Uložený kľúč API nie je schválený pre server {0} a na tento server sa neodosiela. Ak ho chcete použiť tu, stlačte \"Uložiť a otestovať\".",
   "Search models": "Hľadať modely",
-  "vendor or model": "poskytovateľ alebo model"
+  "model name": "názov modelu"
 }

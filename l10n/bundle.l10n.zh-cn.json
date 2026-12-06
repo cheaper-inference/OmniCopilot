@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "此工作区的 API 密钥将交给 {0}，其配置由你的所有项目共用。",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "已存储的 API 密钥未获批准用于 {0}，不会发送到该服务器。单击“保存并测试”即可在此处使用。",
   "Search models": "搜索模型",
-  "vendor or model": "供应商或模型"
+  "model name": "模型名"
 }

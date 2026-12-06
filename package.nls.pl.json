@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Otwórz \"Zarządzaj modelami\", wybierz OmniRoute i zaznacz modele, które chcesz mieć w selektorze modeli czatu.\n[Zarządzaj modelami](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Użyj OmniRoute do tytułów, komunikatów commitów i czatu w edytorze",
   "walkthrough.utility.description": "Tytuły czatów, komunikaty commitów i czat w edytorze używają własnych ustawień modelu. Wskaż im model OmniRoute, aby działały także przez Twoją bramę.\n[Otwórz ustawienia](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Identyfikatory modeli pozostawione na krótkiej liście Copilot, razem z kombinacjami."
+  "cfg.favoriteModels": "Identyfikatory modeli przenoszone na początek listy Copilot."
 }

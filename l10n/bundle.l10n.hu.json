@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "A munkaterület API-kulcsát megkapja a(z) {0}, amelynek konfigurációján az összes projektje osztozik.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "A tárolt API-kulcs nincs jóváhagyva ehhez a kiszolgálóhoz: {0}, és nem kerül elküldésre erre a kiszolgálóra. Az itteni használathoz nyomja meg a \"Mentés és tesztelés\" gombot.",
   "Search models": "Modellek keresése",
-  "vendor or model": "szolgáltató vagy modell"
+  "model name": "modellnév"
 }

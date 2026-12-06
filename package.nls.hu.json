@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Nyissa meg a \"Modellek kezelése\" nézetet, válassza az OmniRoute-ot, és jelölje be azokat a modelleket, amelyeket a csevegés modellválasztójában látni szeretne.\n[Modellek kezelése](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Az OmniRoute használata címekhez, commit-üzenetekhez és beágyazott csevegéshez",
   "walkthrough.utility.description": "A csevegések címei, a commit-üzenetek és a beágyazott csevegés saját modellbeállítást használ. Irányítsa őket egy OmniRoute-modellre, hogy ezek is az Ön átjáróján fussanak.\n[Beállítások megnyitása](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "A Copilot rövid választójában a kombók mellett megtartott modellazonosítók."
+  "cfg.favoriteModels": "A Copilot választójának elejére kerülő modellazonosítók."
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comboDetail, comboSummary, comboSummaryMarkdown, describeModel, priceLabel, shortPickerModels, sortedPickerModels, toggleFavorite } from "../src/modelInfo";
+import { comboDetail, comboSummary, comboSummaryMarkdown, describeModel, priceLabel, shortPickerModels, toggleFavorite } from "../src/modelInfo";
 import type { OmniRouteCombo, OmniRouteModel } from "../src/types";
 
 const cfg = { maxOutputTokens: 16_384, defaultContextLength: 128_000 };
@@ -54,34 +54,8 @@ describe("describeModel", () => {
     expect(describeModel({ id: "x/y", name: "\u0007" }, cfg).name).toBe("x/y");
   });
 
-  it("sorts by the shown name and vendor", () => {
-    expect(
-      sortedPickerModels([
-        { id: "z/a", owned_by: "zeta", name: "A" },
-        { id: "a/z", owned_by: "alpha", name: "Z" },
-        { id: "combo-z", owned_by: "combo", display_name: "Zulu" },
-        { id: "combo-a", owned_by: "combo", display_name: "Alpha" },
-      ]).map((model) => model.id)
-    ).toEqual(["combo-a", "combo-z", "a/z", "z/a"]);
-  });
-
-  it("keeps the server order when the only favorite is a combo", () => {
-    expect(shortPickerModels([{ id: "daily", owned_by: " Combo " }, { id: "other", owned_by: "qwen" }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
-  });
-
-  it("toggles one favorite and keeps the others", () => {
-    expect(toggleFavorite(["a", "b"], "a")).toEqual(["b"]);
-    expect(toggleFavorite(["a"], "b")).toEqual(["a", "b"]);
-  });
-
-  it("sorts combos before vendors and vendors by name", () => {
-    expect(
-      sortedPickerModels([
-        { id: "q/z", owned_by: "qwen", name: "Z" },
-        { id: "daily", owned_by: "combo", name: "daily" },
-        { id: "d/a", owned_by: "deepseek", name: "A" },
-      ]).map((model) => model.id)
-    ).toEqual(["daily", "d/a", "q/z"]);
+  it("puts a starred combo first", () => {
+    expect(shortPickerModels([{ id: "other", owned_by: "qwen" }, { id: "daily", owned_by: " Combo " }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
   });
 
   it("puts a favorite first and keeps the rest", () => {

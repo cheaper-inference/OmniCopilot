@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Avaa \"Hallitse malleja\", valitse OmniRoute ja rastita mallit, jotka haluat chatin mallivalitsimeen.\n[Hallitse malleja](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Käytä OmniRoutea otsikoihin, commit-viesteihin ja inline-chattiin",
   "walkthrough.utility.description": "Chatin otsikot, commit-viestit ja inline-chat käyttävät omia mallin asetuksiaan. Osoita ne OmniRoute-malliin, niin ne toimivat myös yhdyskäytävässäsi.\n[Avaa asetukset](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Mallitunnukset, jotka pysyvät Copilotin lyhyessä valitsimessa kombien kanssa."
+  "cfg.favoriteModels": "Mallitunnukset, jotka nousevat Copilotin valitsimen alkuun."
 }

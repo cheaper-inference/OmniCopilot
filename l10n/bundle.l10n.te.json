@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "ఈ వర్క్‌స్పేస్ యొక్క API కీ {0} సాధనానికి ఇవ్వబడుతుంది, దాని కాన్ఫిగరేషన్‌ను మీ అన్ని ప్రాజెక్ట్‌లు షేర్ చేస్తాయి.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "నిల్వ చేసిన API కీ {0} కోసం ఆమోదించబడలేదు మరియు అక్కడికి పంపబడటం లేదు. దాన్ని ఇక్కడ ఉపయోగించడానికి \"సేవ్ చేసి పరీక్షించండి\" నొక్కండి.",
   "Search models": "మోడళ్లను వెతకండి",
-  "vendor or model": "సరఫరాదారు లేదా మోడల్"
+  "model name": "మోడల్ పేరు"
 }

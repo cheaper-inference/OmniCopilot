@@ -1,5 +1,6 @@
 import { randomBytes } from "node:crypto";
 import * as vscode from "vscode";
+import { AGENTS_WINDOW_ID_SUFFIX } from "./agentsWindow";
 import { DEFAULT_BASE_URL, OmniRouteClient, serverRootUrl } from "./client";
 import {
   clearApiKey,
@@ -283,7 +284,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
           const favorites = vscode.workspace.getConfiguration("omnicopilot").get<string[]>("favoriteModels", []);
           const kept = new Set(Array.isArray(favorites) ? favorites : []);
           models = listing.infos
-            .filter((info) => !info.id.endsWith("::agents"))
+            .filter((info) => !info.id.endsWith(AGENTS_WINDOW_ID_SUFFIX))
             .map((info) => ({ id: info.omniModelId, name: info.name, favorite: kept.has(info.omniModelId) }));
         } else if (listing.failure?.message) {
           detail = detail ? `${detail} ${listing.failure.message}` : listing.failure.message;
@@ -349,7 +350,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
       statusFailed: t("Could not read the connection status."),
       linkRefresh: t("Refresh models in the picker"),
       searchModels: t("Search models"),
-      searchPlaceholder: t("vendor or model"),
+      searchPlaceholder: t("model name"),
       linkDashboard: t("Open OmniRoute dashboard"),
       linkCli: t("Configure a coding CLI (Codex, Claude Code…)"),
       linkInstall: t("Install OmniRoute"),

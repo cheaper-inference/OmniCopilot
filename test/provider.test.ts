@@ -751,14 +751,41 @@ describe("provider catalog", () => {
     expect(listing.infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
   });
 
-  it("keeps the full picker when the only favorite is a combo or a missing model", async () => {
+  it("puts a starred combo first and keeps the rest", async () => {
+    fetchMock.mockImplementation(async () =>
+      catalog([
+        { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
+        { id: "daily", owned_by: " Combo ", name: "daily" },
+      ])
+    );
+    const { provider, token } = makeProvider({ config: { favoriteModels: ["daily"] } });
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);
+  });
+
+  it("keeps the server order and the omniroute family when nothing is starred", async () => {
+    fetchMock.mockImplementation(async () =>
+      catalog([
+        { id: "z/last", owned_by: "", name: "Last" },
+        { id: "a/first", owned_by: "alpha", name: "First" },
+      ])
+    );
+    const { provider, token } = makeProvider({ config: { favoriteModels: [] } });
+    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(infos.map((info) => [info.id, info.family])).toEqual([
+      ["z/last", "omniroute"],
+      ["a/first", "alpha"],
+    ]);
+  });
+
+  it("keeps the full picker when the only favorite is missing", async () => {
     fetchMock.mockImplementation(async () =>
       catalog([
         { id: "daily", owned_by: "combo", name: "daily" },
         { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
       ])
     );
-    for (const favoriteModels of [["daily"], ["gone/model"]]) {
+    for (const favoriteModels of [["gone/model"]]) {
       const { provider, token } = makeProvider({ config: { favoriteModels } });
       const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
       expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);

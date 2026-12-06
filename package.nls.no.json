@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Åpne \"Administrer modeller\", velg OmniRoute og huk av for modellene du vil ha i chatens modellvelger.\n[Administrer modeller](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Bruk OmniRoute til titler, commit-meldinger og inline chat",
   "walkthrough.utility.description": "Chattitler, commit-meldinger og inline chat bruker egne modellinnstillinger. Pek dem mot en OmniRoute-modell for å kjøre dem på gatewayen din også.\n[Åpne innstillinger](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Modell-ID-er som blir i Copilots korte velger sammen med comboer."
+  "cfg.favoriteModels": "Modell-ID-er som havner øverst i Copilots velger."
 }

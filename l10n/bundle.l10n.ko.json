@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "이 작업 영역의 API 키가 모든 프로젝트에서 구성을 공유하는 {0}에 전달됩니다.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "저장된 API 키는 {0}에 대해 승인되지 않았으며 해당 서버로 전송되지 않고 있습니다. 여기서 사용하려면 저장 및 테스트 버튼을 누르세요.",
   "Search models": "모델 검색",
-  "vendor or model": "공급자 또는 모델"
+  "model name": "모델 이름"
 }

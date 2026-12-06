@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "A chave de API deste espaço de trabalho será entregue a {0}, cuja configuração é compartilhada por todos os seus projetos.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "A chave de API armazenada não está aprovada para {0} e não está sendo enviada para esse servidor. Clique em \"Salvar e Testar\" para usá-la aqui.",
   "Search models": "Pesquisar modelos",
-  "vendor or model": "fornecedor ou modelo"
+  "model name": "nome do modelo"
 }

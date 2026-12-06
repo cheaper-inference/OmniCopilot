@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "คีย์ API ของพื้นที่ทำงานนี้จะถูกส่งให้ {0} ซึ่งมีการกำหนดค่าเดียวที่ทุกโปรเจกต์ของคุณใช้ร่วมกัน",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "คีย์ API ที่เก็บไว้ไม่ได้รับอนุมัติสำหรับ {0} และไม่ได้ส่งไปยังเซิร์ฟเวอร์นั้น กดปุ่ม บันทึกและทดสอบ เพื่อใช้ที่นี่",
   "Search models": "ค้นหาโมเดล",
-  "vendor or model": "ผู้ให้บริการหรือโมเดล"
+  "model name": "ชื่อโมเดล"
 }

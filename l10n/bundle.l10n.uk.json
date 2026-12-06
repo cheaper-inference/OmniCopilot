@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Ключ API цієї робочої області буде передано інструменту {0}, конфігурація якого спільна для всіх ваших проєктів.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Збережений ключ API не схвалений для сервера {0} і не надсилається на цей сервер. Натисніть \"Зберегти й перевірити\", щоб використати його тут.",
   "Search models": "Пошук моделей",
-  "vendor or model": "постачальник або модель"
+  "model name": "назва моделі"
 }

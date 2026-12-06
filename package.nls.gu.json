@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "\"મોડેલ્સ મેનેજ કરો\" ખોલો, OmniRoute પસંદ કરો અને ચેટ મોડેલ પિકરમાં જે મોડેલ્સ જોઈએ તેના પર ટિક કરો.\n[મોડેલ્સ મેનેજ કરો](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "ટાઇટલ, કમિટ સંદેશા અને ઇનલાઇન ચેટ માટે OmniRoute વાપરો",
   "walkthrough.utility.description": "ચેટ ટાઇટલ, કમિટ સંદેશા અને ઇનલાઇન ચેટ પોતાના અલગ મોડેલ સેટિંગ્સ વાપરે છે. તેમને OmniRoute મોડેલ તરફ પોઇન્ટ કરો, જેથી તે પણ તમારા ગેટવે પર ચાલે.\n[સેટિંગ્સ ખોલો](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "કોમ્બો સાથે ટૂંકા Copilot પસંદકારમાં રાખેલા મોડેલ ઓળખકર્તા."
+  "cfg.favoriteModels": "Copilot પસંદકારની ટોચ પર જતા મોડેલ ઓળખકર્તા."
 }

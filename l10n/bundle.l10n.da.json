@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Dette arbejdsområdes API-nøgle gives til {0}, hvis konfiguration deles af alle dine projekter.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Den gemte API-nøgle er ikke godkendt til {0} og sendes ikke til serveren. Tryk på \"Gem og test\" for at bruge den her.",
   "Search models": "Søg efter modeller",
-  "vendor or model": "udbyder eller model"
+  "model name": "modelnavn"
 }

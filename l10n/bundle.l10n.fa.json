@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "کلید API این فضای کار به ابزار {0} داده خواهد شد؛ پیکربندی این ابزار میان همه پروژه‌های شما مشترک است.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "کلید API ذخیره‌شده برای {0} تأیید نشده است و به آن ارسال نمی‌شود. برای استفاده از آن در اینجا، \"ذخیره و آزمایش\" را بزنید.",
   "Search models": "جستجوی مدل‌ها",
-  "vendor or model": "ارائه‌دهنده یا مدل"
+  "model name": "نام مدل"
 }

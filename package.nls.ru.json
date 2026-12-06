@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Откройте «Управление моделями», выберите OmniRoute и отметьте модели, которые нужны в средстве выбора моделей чата.\n[Управление моделями](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Использовать OmniRoute для заголовков, сообщений коммитов и встроенного чата",
   "walkthrough.utility.description": "Заголовки чатов, сообщения коммитов и встроенный чат используют собственные настройки модели. Укажите для них модель OmniRoute, чтобы они тоже работали через ваш шлюз.\n[Открыть настройки](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Идентификаторы моделей, которые остаются в коротком списке Copilot вместе с комбинациями."
+  "cfg.favoriteModels": "Идентификаторы моделей, которые поднимаются в начало списка Copilot."
 }

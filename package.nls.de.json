@@ -41,5 +41,5 @@
   "walkthrough.pickModel.description": "Öffnen Sie \"Modelle verwalten\", wählen Sie OmniRoute, und aktivieren Sie die Modelle, die in der Modellauswahl des Chats erscheinen sollen.\n[Modelle verwalten](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "OmniRoute für Titel, Commit-Nachrichten und Inlinechat verwenden",
   "walkthrough.utility.description": "Chat-Titel, Commit-Nachrichten und Inlinechat verwenden eigene Modelleinstellungen. Verweisen Sie sie auf ein OmniRoute-Modell, damit sie ebenfalls über Ihr Gateway laufen.\n[Einstellungen öffnen](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Modell-IDs, die zusammen mit Combos in der kurzen Copilot-Auswahl bleiben."
+  "cfg.favoriteModels": "Modell-IDs, die in der Copilot-Auswahl ganz oben stehen."
 }

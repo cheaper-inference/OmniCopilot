@@ -102,5 +102,5 @@
   "This workspace's API key will be handed to {0}, whose configuration is shared by all your projects.": "Bu iş sahəsinin API açarı {0} alətinə veriləcək; bu alətin konfiqurasiyası bütün layihələriniz üçün ortaqdır.",
   "The stored API key is not approved for {0} and is not being sent to it. Press Save & Test to use it here.": "Saxlanılmış API açarı {0} üçün təsdiqlənməyib və həmin ünvana göndərilmir. Ondan burada istifadə etmək üçün \"Saxla və yoxla\" düyməsini basın.",
   "Search models": "Modelləri axtar",
-  "vendor or model": "təchizatçı və ya model"
+  "model name": "model adı"
 }
