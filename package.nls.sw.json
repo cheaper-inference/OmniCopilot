@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "Chagua modeli zako",
   "walkthrough.pickModel.description": "Fungua Manage Models, chagua OmniRoute na uweke tiki kwenye modeli unazotaka katika kichaguzi cha modeli cha gumzo.\n[Fungua Manage Models](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Tumia OmniRoute kwa vichwa vya gumzo, ujumbe wa commit na gumzo la ndani ya kihariri",
-  "walkthrough.utility.description": "Vichwa vya gumzo, ujumbe wa commit na gumzo la ndani ya kihariri hutumia mipangilio yao ya modeli. Vielekeze kwenye modeli ya OmniRoute ili vifanye kazi kwenye lango lako pia.\n[Fungua Mipangilio](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Vitambulisho vya miundo vinavyopanda juu ya kichagua cha Copilot."
+  "walkthrough.utility.description": "Vichwa vya gumzo, ujumbe wa commit na gumzo la ndani ya kihariri hutumia mipangilio yao ya modeli. Vielekeze kwenye modeli ya OmniRoute ili vifanye kazi kwenye lango lako pia.\n[Fungua Mipangilio](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

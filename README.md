@@ -65,9 +65,7 @@ Windsurf and VSCodium. Or grab the `.vsix` from the [releases](https://github.co
 
 1. Open Copilot Chat and click the **model picker**
 2. Choose **Manage Models…** → **OmniRoute**
-3. Tick the models you want
-
-The picker lists every model. Star a model in the OmniRoute panel and it sorts to the top. Search that panel and click a star to add or remove a favorite. Manage Models still decides which models the picker shows.
+3. Tick the models you want — they now live in your picker
 
 That's it. If OmniRoute runs on the default `http://localhost:20128`, there is nothing to configure.
 

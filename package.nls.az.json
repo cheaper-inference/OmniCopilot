@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "Modellərinizi seçin",
   "walkthrough.pickModel.description": "\"Modelləri idarə et\" bölməsini açın, OmniRoute-u seçin və söhbət model seçicisində görmək istədiyiniz modelləri işarələyin.\n[Modelləri idarə et](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Başlıqlar, commit mesajları və redaktor daxilində söhbət üçün OmniRoute-dan istifadə edin",
-  "walkthrough.utility.description": "Söhbət başlıqları, commit mesajları və redaktor daxilində söhbət öz model parametrlərindən istifadə edir. Bunların da şlüzünüzdə işləməsi üçün onları OmniRoute modelinə yönəldin.\n[Parametrləri aç](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Copilot seçicisinin yuxarısına qalxan model identifikatorları."
+  "walkthrough.utility.description": "Söhbət başlıqları, commit mesajları və redaktor daxilində söhbət öz model parametrlərindən istifadə edir. Bunların da şlüzünüzdə işləməsi üçün onları OmniRoute modelinə yönəldin.\n[Parametrləri aç](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

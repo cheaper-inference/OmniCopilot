@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "Kies uw modellen",
   "walkthrough.pickModel.description": "Open \"Modellen beheren\", kies OmniRoute en vink de modellen aan die u in de modelkiezer van de chat wilt.\n[Modellen beheren](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "OmniRoute gebruiken voor titels, commitberichten en inlinechat",
-  "walkthrough.utility.description": "Chattitels, commitberichten en inlinechat gebruiken hun eigen modelinstellingen. Laat ze verwijzen naar een OmniRoute-model om ze ook op uw gateway uit te voeren.\n[Instellingen openen](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Model-id's die bovenaan de Copilot-kiezer komen."
+  "walkthrough.utility.description": "Chattitels, commitberichten en inlinechat gebruiken hun eigen modelinstellingen. Laat ze verwijzen naar een OmniRoute-model om ze ook op uw gateway uit te voeren.\n[Instellingen openen](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

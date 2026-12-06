@@ -65,26 +65,6 @@ function pickerName(model: OmniRouteModel): string {
   return model.id;
 }
 
-export function shortPickerModels<T extends OmniRouteModel | { family?: string; name?: string; id?: string; omniModelId?: string }>(
-  models: readonly T[],
-  favorites: readonly string[]
-): T[] {
-  const ids = new Set(models.map((model) => ("omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? "")));
-  const kept = new Set(favorites.filter((id) => ids.has(id)));
-  if (kept.size === 0) return [...models];
-  const starred: T[] = [];
-  const rest: T[] = [];
-  for (const model of models) {
-    const id = "omniModelId" in model && model.omniModelId ? model.omniModelId : model.id ?? "";
-    (kept.has(id) ? starred : rest).push(model);
-  }
-  return [...starred, ...rest];
-}
-
-export function toggleFavorite(favorites: readonly string[], id: string): string[] {
-  return favorites.includes(id) ? favorites.filter((item) => item !== id) : [...favorites, id];
-}
-
 /** Server text for the picker's name: trimmed, and otherwise unchanged when it is already
  * one line without control characters or `](` and at most 80 characters; anything else
  * goes through `plainServerText`. */

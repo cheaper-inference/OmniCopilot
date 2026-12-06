@@ -17,7 +17,6 @@
   "cfg.maxOutputTokens": "Maximum output tokens reserved per response.",
   "cfg.defaultContextLength": "Context length assumed for models whose catalog entry does not declare one.",
   "cfg.modelFilter": "Optional case-insensitive substring or regex to limit which models are listed in the picker (e.g. \"glm|kimi\"). Empty lists everything.",
-  "cfg.favoriteModels": "Model ids that sort to the top of the Copilot picker.",
   "cfg.dashboardOpen": "Where the OmniRoute dashboard opens.",
   "cfg.dashboardOpen.external": "Open the dashboard in your default web browser.",
   "cfg.dashboardOpen.editor": "Open the dashboard in a VS Code editor tab (Simple Browser). Requires an OmniRoute version that allows embedding.",

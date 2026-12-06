@@ -937,16 +937,18 @@ describe("the panel's model count and its refreshes", () => {
     ext.dispose();
   });
 
-  it("lists every model in the panel and puts a favorite first in the picker", async () => {
-    const { ext, statuses, ready, pickerListing } = open({ favoriteModels: ["a/two"] });
+  it("lists every chat model in the panel and returns them to the picker in server order", async () => {
+    const { ext, statuses, ready, pickerListing } = open();
     await settle();
     void ready();
     await settle(100);
-    const status = lastStatus(statuses) as { models?: Array<{ id: string; name: string; favorite: boolean }> };
-    expect(status.models?.map((model) => model.id)).toEqual(["a/one", "a/two", "b/three"]);
-    expect(status.models?.find((model) => model.id === "a/two")?.favorite).toBe(true);
-    const picker = await pickerListing();
-    expect((picker as Array<{ id: string }>).map((model) => model.id)).toEqual(["a/two", "a/one", "b/three"]);
+    expect(lastStatus(statuses)?.models).toStrictEqual([
+      { id: "a/one", name: "a/one" },
+      { id: "a/two", name: "a/two" },
+      { id: "b/three", name: "b/three" },
+    ]);
+    const picker = (await pickerListing()) as Array<{ id: string }> | undefined;
+    expect(picker?.map((model) => model.id)).toEqual(["a/one", "a/two", "b/three"]);
     ext.dispose();
   });
 

@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "모델 선택",
   "walkthrough.pickModel.description": "모델 관리를 열어 OmniRoute를 선택하고, 채팅 모델 선택기에서 사용할 모델에 체크 표시하세요.\n[모델 관리](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "제목, 커밋 메시지, 인라인 채팅에 OmniRoute 사용",
-  "walkthrough.utility.description": "채팅 제목, 커밋 메시지, 인라인 채팅은 각각 별도의 모델 설정을 사용합니다. 이 작업도 게이트웨이에서 실행하려면 OmniRoute 모델을 지정하세요.\n[설정 열기](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Copilot 선택기 맨 위에 올릴 모델 ID입니다."
+  "walkthrough.utility.description": "채팅 제목, 커밋 메시지, 인라인 채팅은 각각 별도의 모델 설정을 사용합니다. 이 작업도 게이트웨이에서 실행하려면 OmniRoute 모델을 지정하세요.\n[설정 열기](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

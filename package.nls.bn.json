@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "আপনার মডেল বেছে নিন",
   "walkthrough.pickModel.description": "\"মডেল পরিচালনা করুন\" খুলুন, OmniRoute বেছে নিন এবং চ্যাট মডেল পিকারে যে মডেলগুলি চান সেগুলিতে টিক দিন।\n[মডেল পরিচালনা করুন](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "শিরোনাম, কমিট বার্তা এবং ইনলাইন চ্যাটের জন্য OmniRoute ব্যবহার করুন",
-  "walkthrough.utility.description": "চ্যাটের শিরোনাম, কমিট বার্তা এবং ইনলাইন চ্যাট নিজস্ব মডেল সেটিংস ব্যবহার করে। এগুলোকে একটি OmniRoute মডেলের দিকে নির্দেশ করুন, যাতে এগুলোও আপনার গেটওয়েতে চলে।\n[সেটিংস খুলুন](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "Copilot বাছাইকারীর শীর্ষে ওঠা মডেল শনাক্তকারী।"
+  "walkthrough.utility.description": "চ্যাটের শিরোনাম, কমিট বার্তা এবং ইনলাইন চ্যাট নিজস্ব মডেল সেটিংস ব্যবহার করে। এগুলোকে একটি OmniRoute মডেলের দিকে নির্দেশ করুন, যাতে এগুলোও আপনার গেটওয়েতে চলে।\n[সেটিংস খুলুন](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

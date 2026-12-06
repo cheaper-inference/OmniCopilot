@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "اپنے ماڈلز منتخب کریں",
   "walkthrough.pickModel.description": "\"ماڈلز کا نظم کریں\" کھولیں، OmniRoute منتخب کریں اور چیٹ ماڈل پکر میں جو ماڈلز چاہیں ان پر نشان لگائیں۔\n[ماڈلز کا نظم کریں](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "عنوانات، کمٹ پیغامات اور ان لائن چیٹ کے لیے OmniRoute استعمال کریں",
-  "walkthrough.utility.description": "چیٹ کے عنوانات، کمٹ پیغامات اور ان لائن چیٹ اپنی الگ ماڈل ترتیبات استعمال کرتے ہیں۔ انہیں OmniRoute ماڈل کی طرف پوائنٹ کریں تاکہ یہ بھی آپ کے گیٹ وے پر چلیں۔\n[ترتیبات کھولیں](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "ماڈل شناخت کنندگان جو Copilot منتخب کنندہ کے اوپر آتے ہیں۔"
+  "walkthrough.utility.description": "چیٹ کے عنوانات، کمٹ پیغامات اور ان لائن چیٹ اپنی الگ ماڈل ترتیبات استعمال کرتے ہیں۔ انہیں OmniRoute ماڈل کی طرف پوائنٹ کریں تاکہ یہ بھی آپ کے گیٹ وے پر چلیں۔\n[ترتیبات کھولیں](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

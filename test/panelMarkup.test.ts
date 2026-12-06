@@ -181,19 +181,24 @@ function runPanelScript() {
 }
 
 describe("panel script: model search", () => {
-  it("filters by name and marks favorites", () => {
+  it("shows plain model names and filters them by name", () => {
     const { byId, deliver } = runPanelScript();
     deliver({
       type: "status",
       models: [
-        { id: "a", name: "Alpha", favorite: false },
-        { id: "b", name: "Beta", favorite: true },
+        { id: "a", name: "Alpha" },
+        { id: "b", name: "Beta" },
       ],
     });
+    const models = byId.get("models")!;
+    expect(models.children).toMatchObject([
+      { tag: "div", className: "model-row", textContent: "Alpha" },
+      { tag: "div", className: "model-row", textContent: "Beta" },
+    ]);
     const search = byId.get("modelSearch")!;
     search.value = "bet";
     search.listeners.get("input")?.();
-    expect(byId.get("models")!.children.map((node) => (node as { textContent: string }).textContent)).toEqual(["★ Beta"]);
+    expect(models.children).toMatchObject([{ tag: "div", className: "model-row", textContent: "Beta" }]);
   });
 });
 

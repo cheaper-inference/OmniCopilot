@@ -13,7 +13,6 @@ import {
   type KeyScope,
 } from "./connection";
 import { formatExplanation } from "./diagnostics";
-import { toggleFavorite } from "./modelInfo";
 import type { ModelListing } from "./provider";
 import { fetchUsage } from "./usage";
 import type { UsageView } from "./usage";
@@ -37,7 +36,7 @@ interface PanelStatus {
   urlNote?: string;
   /** OmniCopilot #8 — the key's own spend. Omitted (not null) when offline. */
   usage?: UsageView;
-  models?: Array<{ id: string; name: string; favorite: boolean }>;
+  models?: Array<{ id: string; name: string }>;
 }
 
 /** Sent instead of a status when building it failed. */
@@ -230,16 +229,6 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
         break;
       }
 
-      case "favorite": {
-        const id = typeof msg.id === "string" ? msg.id.trim() : "";
-        if (!id) break;
-        const cfg = vscode.workspace.getConfiguration("omnicopilot");
-        const current = cfg.get<string[]>("favoriteModels", []);
-        const next = toggleFavorite(Array.isArray(current) ? current : [], id);
-        await cfg.update("favoriteModels", next, vscode.ConfigurationTarget.Global);
-        break;
-      }
-
       case "clearKey":
         // Only the key in effect goes: this workspace's own, or the global one.
         await clearApiKey(this.context, await keyScopeInEffect(this.context));
@@ -268,7 +257,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
     let modelCount: number | null = null;
     let detail: string | undefined = keyWithheldMessage(connection);
     let usage: UsageView | undefined;
-    let models: Array<{ id: string; name: string; favorite: boolean }> | undefined;
+    let models: PanelStatus["models"];
     if (!probe.ok) {
       const why = formatExplanation(describeProbeFailure(url, probe, PROBE_TIMEOUT_MS));
       detail = detail ? `${detail}\n${why}` : why;
@@ -281,11 +270,9 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
         const listing = await this.currentListing();
         if (listing.ok) {
           modelCount = listing.count;
-          const favorites = vscode.workspace.getConfiguration("omnicopilot").get<string[]>("favoriteModels", []);
-          const kept = new Set(Array.isArray(favorites) ? favorites : []);
           models = listing.infos
             .filter((info) => !info.id.endsWith(AGENTS_WINDOW_ID_SUFFIX))
-            .map((info) => ({ id: info.omniModelId, name: info.name, favorite: kept.has(info.omniModelId) }));
+            .map((info) => ({ id: info.omniModelId, name: info.name }));
         } else if (listing.failure?.message) {
           detail = detail ? `${detail} ${listing.failure.message}` : listing.failure.message;
         }
@@ -432,6 +419,7 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
     font-family: inherit; font-size: 12.5px; color: var(--omni-link); }
   button.link:hover { background: transparent; text-decoration: underline; }
   .model-list { max-height: 240px; overflow: auto; margin: 4px 0 12px; }
+  .model-row { padding: 5px 2px; font-size: 12.5px; color: var(--vscode-foreground); }
   .badge { font-weight: 600; }
   .warn { color: var(--omni-warn); font-size: 11.5px; margin-top: 8px; word-break: break-word; white-space: pre-line; }
   label.check { display: flex; align-items: center; gap: 6px; margin: 8px 0 0; font-size: 11.5px;
@@ -537,11 +525,9 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
       root.textContent = "";
       for (const model of listedModels) {
         if (query && !String(model.name).toLowerCase().includes(query)) continue;
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = "link";
-        row.textContent = (model.favorite ? "★ " : "☆ ") + model.name;
-        row.addEventListener("click", () => vscodeApi.postMessage({ type: "favorite", id: model.id }));
+        const row = document.createElement("div");
+        row.className = "model-row";
+        row.textContent = model.name;
         root.append(row);
       }
     }

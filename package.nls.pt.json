@@ -40,6 +40,5 @@
   "walkthrough.pickModel.title": "Escolha os seus modelos",
   "walkthrough.pickModel.description": "Abra \"Gerir Modelos\", escolha o OmniRoute e assinale os modelos que pretende no seletor de modelos do chat.\n[Gerir modelos](command:workbench.action.chat.manage)",
   "walkthrough.utility.title": "Utilize o OmniRoute para títulos, mensagens de commit e chat inline",
-  "walkthrough.utility.description": "Os títulos do chat, as mensagens de commit e o chat inline utilizam as suas próprias definições de modelo. Aponte-os para um modelo do OmniRoute para os executar também no seu gateway.\n[Abrir definições](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)",
-  "cfg.favoriteModels": "IDs de modelos que ficam no topo do seletor do Copilot."
+  "walkthrough.utility.description": "Os títulos do chat, as mensagens de commit e o chat inline utilizam as suas próprias definições de modelo. Aponte-os para um modelo do OmniRoute para os executar também no seu gateway.\n[Abrir definições](command:workbench.action.openSettings?%5B%22chat.utility%22%5D)"
 }

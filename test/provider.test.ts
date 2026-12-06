@@ -736,7 +736,7 @@ describe("provider catalog", () => {
     expect(info.maxInputTokens).toBe(150_000);
   });
 
-  it("puts a favorite first and keeps every model", async () => {
+  it("returns every model in server order", async () => {
     fetchMock.mockImplementation(async () =>
       catalog([
         { id: "daily", owned_by: "combo", name: "daily" },
@@ -744,33 +744,21 @@ describe("provider catalog", () => {
         { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
       ])
     );
-    const { provider, token } = makeProvider({ config: { favoriteModels: ["qwen/coder"] } });
+    const { provider, token } = makeProvider();
     const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
-    expect(infos.map((info) => info.id)).toEqual(["qwen/coder", "daily", "deepseek/v4"]);
+    expect(infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
     const listing = await provider.currentListing();
     expect(listing.infos.map((info) => info.id)).toEqual(["daily", "deepseek/v4", "qwen/coder"]);
   });
 
-  it("puts a starred combo first and keeps the rest", async () => {
-    fetchMock.mockImplementation(async () =>
-      catalog([
-        { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
-        { id: "daily", owned_by: "combo", name: "daily" },
-      ])
-    );
-    const { provider, token } = makeProvider({ config: { favoriteModels: ["daily"] } });
-    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
-    expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);
-  });
-
-  it("keeps the server order and the omniroute family when nothing is starred", async () => {
+  it("keeps server order and uses the omniroute family for an empty owner", async () => {
     fetchMock.mockImplementation(async () =>
       catalog([
         { id: "z/last", owned_by: "", name: "Last" },
         { id: "a/first", owned_by: "alpha", name: "First" },
       ])
     );
-    const { provider, token } = makeProvider({ config: { favoriteModels: [] } });
+    const { provider, token } = makeProvider();
     const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
     expect(infos.map((info) => [info.id, info.family])).toEqual([
       ["z/last", "omniroute"],
@@ -778,25 +766,11 @@ describe("provider catalog", () => {
     ]);
   });
 
-  it("keeps the full picker when the only favorite is missing", async () => {
-    fetchMock.mockImplementation(async () =>
-      catalog([
-        { id: "daily", owned_by: "combo", name: "daily" },
-        { id: "qwen/coder", owned_by: "qwen", name: "Qwen Coder" },
-      ])
-    );
-    const favoriteModels = ["gone/model"];
-    const { provider, token } = makeProvider({ config: { favoriteModels } });
-    const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
-    expect(infos.map((info) => info.id)).toEqual(["daily", "qwen/coder"]);
-  });
-
-  it("keeps a non-string owner from breaking the picker", async () => {
+  it("uses the omniroute family for a non-string owner", async () => {
     fetchMock.mockImplementation(async () => catalog([{ id: "plain", owned_by: 42 as never, name: "Plain" }]));
-    const { provider, token } = makeProvider({ config: { favoriteModels: ["plain"] } });
+    const { provider, token } = makeProvider();
     const infos = await provider.provideLanguageModelChatInformation({ silent: true }, token);
-    expect(infos.map((info) => info.id)).toEqual(["plain"]);
-    expect(infos[0]?.family).toBe("omniroute");
+    expect(infos.map((info) => [info.id, info.family])).toEqual([["plain", "omniroute"]]);
   });
 
   it("keeps half of a small context window for the prompt", async () => {

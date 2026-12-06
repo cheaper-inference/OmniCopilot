@@ -4,8 +4,13 @@
 
 ### Added
 
-- **Favorites sort to the top.** Star a model in the OmniRoute panel and it moves to the top of the picker. The other models stay listed, in the server's order. With no favorites, names and order stay as they are. Manage Models still decides which models the picker shows.
-- **Search and favorites in the OmniRoute panel.** The panel lists every model, filters by name, and toggles a favorite without shortening its own list.
+- **Model search in the OmniRoute panel.** The panel lists every model the server offers and
+  filters the list by name.
+
+### Fixed
+
+- **A model with an empty or invalid owner.** A catalog entry whose `owned_by` is empty or not
+  text is listed under the `omniroute` family.
 
 ## 1.5.3
 

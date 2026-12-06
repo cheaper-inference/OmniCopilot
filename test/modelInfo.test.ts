@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { comboDetail, comboSummary, comboSummaryMarkdown, describeModel, priceLabel, shortPickerModels, toggleFavorite } from "../src/modelInfo";
+import { comboDetail, comboSummary, comboSummaryMarkdown, describeModel, priceLabel } from "../src/modelInfo";
 import type { OmniRouteCombo, OmniRouteModel } from "../src/types";
 
 const cfg = { maxOutputTokens: 16_384, defaultContextLength: 128_000 };
@@ -52,28 +52,6 @@ describe("describeModel", () => {
   it("falls back to the next name when one is left empty once it is made plain", () => {
     expect(describeModel({ id: "x/y", display_name: "\u0007\u0000", name: "Y Pro" }, cfg).name).toBe("Y Pro");
     expect(describeModel({ id: "x/y", name: "\u0007" }, cfg).name).toBe("x/y");
-  });
-
-  it("puts a starred combo first", () => {
-    expect(shortPickerModels([{ id: "other", owned_by: "qwen" }, { id: "daily", owned_by: "combo" }], ["daily"]).map((model) => model.id)).toEqual(["daily", "other"]);
-  });
-
-  it("puts a favorite first and keeps the rest", () => {
-    expect(
-      shortPickerModels(
-        [
-          { id: "daily", owned_by: "combo" },
-          { id: "d/a", owned_by: "deepseek" },
-          { id: "q/z", owned_by: "qwen" },
-        ],
-        ["q/z"]
-      ).map((model) => model.id)
-    ).toEqual(["q/z", "daily", "d/a"]);
-  });
-
-  it("toggles a favorite without duplicates", () => {
-    expect(toggleFavorite([], "q/z")).toEqual(["q/z"]);
-    expect(toggleFavorite(["q/z"], "q/z")).toEqual([]);
   });
 
   it("uses the default context length when the catalog omits it", () => {
