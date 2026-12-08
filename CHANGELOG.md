@@ -1,14 +1,9 @@
 # Changelog
 
-## 1.5.4
+## 1.5.5
 
-The extension moves to the `CheaperInference` publisher on the VS Code Marketplace, and the
-OmniRoute panel gets a model search.
-
-### Added
-
-- **Model search in the OmniRoute panel.** The panel lists every model the server offers and
-  filters the list by name.
+The extension moves to the `CheaperInference` publisher on the VS Code Marketplace. The code is the
+same as in 1.5.4.
 
 ### Changed
 
@@ -18,10 +13,20 @@ OmniRoute panel gets a model search.
   the old publisher for Open VSX, so Cursor, Windsurf, VSCodium and the other editors that install
   from there keep updating the same extension.
 
+## 1.5.4
+
+The OmniRoute panel gets a model search, contributed by Minxi Hou.
+
+### Added
+
+- **Model search in the OmniRoute panel.** The panel lists every model the server offers and
+  filters the list by name ([#60](https://github.com/cheaper-inference/OmniCopilot/pull/60)).
+
 ### Fixed
 
 - **A model with an empty or invalid owner.** A catalog entry whose `owned_by` is empty or not
-  text is listed under the `omniroute` family.
+  text is listed under the `omniroute` family
+  ([#60](https://github.com/cheaper-inference/OmniCopilot/pull/60)).
 
 ## 1.5.3
 
