@@ -1,16 +1,19 @@
 # Changelog
 
-## Unreleased
+## 1.5.4
+
+The OmniRoute panel gets a model search, contributed by Minxi Hou.
 
 ### Added
 
 - **Model search in the OmniRoute panel.** The panel lists every model the server offers and
-  filters the list by name.
+  filters the list by name ([#60](https://github.com/cheaper-inference/OmniCopilot/pull/60)).
 
 ### Fixed
 
 - **A model with an empty or invalid owner.** A catalog entry whose `owned_by` is empty or not
-  text is listed under the `omniroute` family.
+  text is listed under the `omniroute` family
+  ([#60](https://github.com/cheaper-inference/OmniCopilot/pull/60)).
 
 ## 1.5.3
 
