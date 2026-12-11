@@ -93,6 +93,52 @@ describe("toOpenAiMessages", () => {
     expect(parts[1].type).toBe("image_url");
     expect(parts[1].image_url?.url).toBe(`data:image/png;base64,${Buffer.from(bytes).toString("base64")}`);
   });
+
+  it("sends readable text and JSON data parts as text", () => {
+    const enc = (s: string) => new TextEncoder().encode(s);
+    const out = toOpenAiMessages([
+      msg(vscode.LanguageModelChatMessageRole.User, [
+        new vscode.LanguageModelTextPart("summarize:"),
+        new vscode.LanguageModelDataPart(enc("abcdefgh"), "text/plain"),
+      ]),
+      msg(vscode.LanguageModelChatMessageRole.User, [
+        new vscode.LanguageModelDataPart(enc('{"a":1}'), "application/json; charset=utf-8"),
+      ]),
+    ]);
+    expect(out).toEqual([
+      {
+        role: "user",
+        content: [
+          { type: "text", text: "summarize:" },
+          { type: "text", text: "abcdefgh" },
+        ],
+      },
+      { role: "user", content: '{"a":1}' },
+    ]);
+  });
+
+  it("keeps markers and unreadable binary data parts out of the request", () => {
+    const out = toOpenAiMessages([
+      msg(vscode.LanguageModelChatMessageRole.User, [
+        new vscode.LanguageModelTextPart("hi"),
+        new vscode.LanguageModelDataPart(new TextEncoder().encode("ephemeral"), "cache_control"),
+        new vscode.LanguageModelDataPart(new Uint8Array(5000), "application/pdf"),
+      ]),
+    ]);
+    expect(out).toEqual([{ role: "user", content: "hi" }]);
+  });
+
+  it("sends an image data part whatever the case of its mime type", () => {
+    const bytes = new Uint8Array([1, 2, 3]);
+    const out = toOpenAiMessages([
+      msg(vscode.LanguageModelChatMessageRole.User, [
+        new vscode.LanguageModelDataPart(bytes, "Image/PNG"),
+      ]),
+    ]);
+    expect(out).toHaveLength(1);
+    const parts = out[0].content as Array<{ type: string; image_url?: { url: string } }>;
+    expect(parts.map((p) => p.type)).toEqual(["image_url"]);
+  });
 });
 
 describe("toOpenAiTools", () => {
