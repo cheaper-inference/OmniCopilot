@@ -200,6 +200,22 @@ describe("panel script: model search", () => {
     search.listeners.get("input")?.();
     expect(models.children).toMatchObject([{ tag: "div", className: "model-row", textContent: "Beta" }]);
   });
+
+  it("drops the listed models when a later status carries none", () => {
+    const { byId, deliver } = runPanelScript();
+    deliver({
+      type: "status",
+      online: true,
+      models: [
+        { id: "a", name: "Alpha" },
+        { id: "b", name: "Beta" },
+      ],
+    });
+    // The server went offline, or the listing failed: the status has no models.
+    deliver({ type: "status", online: false });
+    const rows = byId.get("models")!.children as Array<{ textContent: string }>;
+    expect(rows.map((row) => row.textContent)).toEqual([]);
+  });
 });
 
 describe("panel script: the footer credit", () => {
