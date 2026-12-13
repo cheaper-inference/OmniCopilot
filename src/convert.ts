@@ -123,7 +123,8 @@ function mapRole(role: vscode.LanguageModelChatMessageRole): "system" | "user" |
   return "user";
 }
 
-/** Text + images → string (single text) or OpenAI content-part array. */
+/** Text, readable data and images → string (single text) or OpenAI content-part
+ * array. Markers and other binary data are left out, as `estimateTokens` assumes. */
 function toContent(content: unknown): string | ChatContentPart[] {
   if (typeof content === "string") return content;
   if (!Array.isArray(content)) return "";
@@ -132,13 +133,13 @@ function toContent(content: unknown): string | ChatContentPart[] {
   for (const part of content) {
     if (part instanceof vscode.LanguageModelTextPart) {
       parts.push({ type: "text", text: part.value });
-    } else if (
-      part instanceof vscode.LanguageModelDataPart &&
-      typeof part.mimeType === "string" &&
-      part.mimeType.startsWith("image/")
-    ) {
-      const base64 = Buffer.from(part.data).toString("base64");
-      parts.push({ type: "image_url", image_url: { url: `data:${part.mimeType};base64,${base64}` } });
+    } else if (part instanceof vscode.LanguageModelDataPart && typeof part.mimeType === "string") {
+      if (isImageMime(part.mimeType)) {
+        const base64 = Buffer.from(part.data).toString("base64");
+        parts.push({ type: "image_url", image_url: { url: `data:${part.mimeType};base64,${base64}` } });
+      } else if (isReadableMime(part.mimeType)) {
+        parts.push({ type: "text", text: new TextDecoder().decode(part.data) });
+      }
     }
   }
 
