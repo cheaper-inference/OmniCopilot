@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.5.5
+## 1.5.6
 
 The extension moves to the `CheaperInference` publisher on the VS Code Marketplace. The code is the
-same as in 1.5.4.
+same as in 1.5.5.
 
 ### Changed
 
@@ -12,6 +12,20 @@ same as in 1.5.4.
 - **Open VSX keeps `diegosouzapw/omnicopilot`.** The Publish workflow builds a second package with
   the old publisher for Open VSX, so Cursor, Windsurf, VSCodium and the other editors that install
   from there keep updating the same extension.
+
+## 1.5.5
+
+Two fixes contributed by Paco Cartones.
+
+### Fixed
+
+- **Readable attachments reach the model.** A chat message part with readable data (`text/*`,
+  `application/json`, `*+json`) is now sent to the model as text instead of being dropped, and an
+  image part is sent whatever the case of its mime type
+  ([#64](https://github.com/cheaper-inference/OmniCopilot/pull/64)).
+- **The panel's model list follows the server.** A status without models (server offline, or the
+  model listing failed) clears the model list instead of keeping the previous server's models
+  ([#65](https://github.com/cheaper-inference/OmniCopilot/pull/65)).
 
 ## 1.5.4
 
