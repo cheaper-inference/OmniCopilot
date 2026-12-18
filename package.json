@@ -94,9 +94,19 @@
           "dark": "assets/provider-dark.svg"
         },
         "managementCommand": "omnicopilot.manage"
+      },
+      {
+        "vendor": "cheaper-inference",
+        "displayName": "Cheaper Inference",
+        "managementCommand": "omnicopilot.setCheaperInferenceKey"
       }
     ],
     "commands": [
+      {
+        "command": "omnicopilot.setCheaperInferenceKey",
+        "category": "Cheaper Inference",
+        "title": "%cmd.setApiKey%"
+      },
       {
         "command": "omnicopilot.manage",
         "category": "OmniRoute",

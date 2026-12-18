@@ -316,7 +316,8 @@ describe("Set API Key", () => {
       return item;
     }) as never);
     let pickerEvents = 0;
-    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((_vendor: string, p: unknown) => {
+    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((vendor: string, p: unknown) => {
+      if (vendor !== "omniroute") return { dispose() {} };
       (p as { onDidChangeLanguageModelChatInformation(listener: () => void): void }).onDidChangeLanguageModelChatInformation(
         () => void (pickerEvents += 1)
       );
@@ -663,7 +664,8 @@ describe("a key changed in another window", () => {
       return { dispose() {} };
     }) as never);
     let pickerRefreshes = 0;
-    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((_vendor: string, p: unknown) => {
+    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((vendor: string, p: unknown) => {
+      if (vendor !== "omniroute") return { dispose() {} };
       (p as { onDidChangeLanguageModelChatInformation(listener: () => void): void }).onDidChangeLanguageModelChatInformation(
         () => void (pickerRefreshes += 1)
       );
@@ -790,7 +792,7 @@ describe("a key changed in another window", () => {
   it("stops listening when the extension is disposed", async () => {
     const { ext, listings } = open();
     await settle();
-    expect(ext.secretListenerCount()).toBe(1);
+    expect(ext.secretListenerCount()).toBe(2); // OmniRoute and Cheaper Inference
     const before = listings();
 
     ext.changedElsewhere(SECRET_API_KEY, "sk-late");
@@ -853,7 +855,8 @@ describe("the panel's model count and its refreshes", () => {
     let picker:
       | { provideLanguageModelChatInformation(o: { silent: boolean }, t: unknown): Promise<unknown[]> }
       | undefined;
-    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((_vendor: string, p: unknown) => {
+    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((vendor: string, p: unknown) => {
+      if (vendor !== "omniroute") return { dispose() {} };
       picker = p as typeof picker;
       // The host lists again whenever the provider says its models changed.
       (p as { onDidChangeLanguageModelChatInformation(listener: () => void): void }).onDidChangeLanguageModelChatInformation(
@@ -1126,7 +1129,8 @@ describe("a key the server starts accepting", () => {
     );
     setMockConfig({ baseUrl: "http://localhost:20128" });
     const listed: number[] = [];
-    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((_vendor: string, p: unknown) => {
+    vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((vendor: string, p: unknown) => {
+      if (vendor !== "omniroute") return { dispose() {} };
       const picker = p as {
         provideLanguageModelChatInformation(o: { silent: boolean }, t: unknown): Promise<unknown[]>;
         onDidChangeLanguageModelChatInformation(listener: () => void): void;

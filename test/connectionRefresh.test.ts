@@ -121,7 +121,8 @@ function harness(opts: { secrets?: Record<string, string>; switchOn?: boolean })
       }
     }
   };
-  vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((_vendor: string, p: unknown) => {
+  vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((vendor: string, p: unknown) => {
+    if (vendor !== "omniroute") return { dispose() {} };
     provider = p as typeof provider;
     provider!.onDidChangeLanguageModelChatInformation(() => {
       changeEvents += 1;
