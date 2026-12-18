@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as vscode from "vscode";
 import { setMockConfig, setMockInspect, setMockWorkspace, setThinkingPartAvailable } from "./vscode.mock";
+import { CHEAPER_INFERENCE_KEY } from "../src/cheaperInference";
 import { SECRET_API_KEY, SECRET_API_KEY_ORIGINS } from "../src/connection";
 import * as providerModule from "../src/provider";
 import { OmniRouteChatProvider } from "../src/provider";
@@ -722,6 +723,43 @@ describe("provider catalog", () => {
       headers: { "content-type": "application/json" },
     });
   }
+
+  it("isolates the hosted key and lists only streaming Cheaper Inference chat models", async () => {
+    const { context, log, token } = makeProvider();
+    await context.secrets.store(SECRET_API_KEY, "local-only");
+    const hosted = new OmniRouteChatProvider({
+      context: context as unknown as vscode.ExtensionContext,
+      log: log as unknown as vscode.LogOutputChannel,
+      cheaperInference: true,
+    });
+    const list = () => hosted.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(await list()).toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await context.secrets.store(CHEAPER_INFERENCE_KEY, "hosted-only");
+    const chat = {
+      id: "gpt-5.4-mini", type: "text", supported_endpoints: ["/v1/chat/completions"],
+      features: ["tool-use"], capabilities: { streaming: true, vision: true },
+      pricing: { input_per_million: "0.75", output_per_million: "4.5" },
+    };
+    fetchMock.mockImplementation(async () => catalog([
+      chat, { ...chat, id: "batch", supported_endpoints: ["/v1/batches"] },
+      { ...chat, id: "offline", capabilities: { streaming: false } },
+      { ...chat, id: "image", type: "image" },
+    ]));
+    const entries = await list();
+    expect(entries).toHaveLength(1);
+    expect(entries[0].id).toBe(chat.id);
+    expect(entries[0].capabilities).toMatchObject({ toolCalling: true, imageInput: true });
+    expect(entries[0].pricing).toContain("0.75");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe("https://api.cheaperinference.com/v1/models?type=text&streaming=true");
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe("Bearer hosted-only");
+    await context.secrets.delete(CHEAPER_INFERENCE_KEY);
+    expect(await list()).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    hosted.dispose();
+  });
 
   it("lists models with the name and limits OmniRoute really sends", async () => {
     fetchMock.mockImplementation(async () =>

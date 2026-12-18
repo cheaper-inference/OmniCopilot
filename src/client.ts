@@ -1,3 +1,4 @@
+import { cheaperInferenceModels, CHEAPER_INFERENCE_URL } from "./cheaperInference";
 import { randomBytes } from "node:crypto";
 import { classifyNetworkError, type ProbeFailure, type ProbeResult } from "./diagnostics";
 import { isFramingAllowed } from "./embed";
@@ -185,7 +186,8 @@ export class OmniRouteClient {
     try {
       let res: Response;
       try {
-        res = await fetch(`${this.baseUrl}/models?prefix=alias`, {
+        const query = this.baseUrl === CHEAPER_INFERENCE_URL ? "?type=text&streaming=true" : "?prefix=alias";
+        res = await fetch(`${this.baseUrl}/models${query}`, {
           headers: headers(this.opts.apiKey, false),
           signal: ctrl.signal,
         });
@@ -205,7 +207,8 @@ export class OmniRouteClient {
         if (timedOut) throw timeoutError(err);
         throw err;
       }
-      return Array.isArray(body.data) ? body.data : [];
+      if (!Array.isArray(body.data)) return [];
+      return this.baseUrl === CHEAPER_INFERENCE_URL ? cheaperInferenceModels(body.data) : body.data;
     } finally {
       clearTimeout(timer);
     }
