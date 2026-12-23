@@ -237,8 +237,17 @@ export class OmniRouteChatProvider
    * models until the user fixes the connection. While it runs, `currentListing`
    * joins it instead of downloading the catalog again.
    */
-  listModels(options: { silent: boolean }, token?: vscode.CancellationToken): Promise<ModelListing> {
+  async listModels(options: { silent: boolean }, token?: vscode.CancellationToken): Promise<ModelListing> {
     const generation = this.refreshGeneration;
+    if (!token?.isCancellationRequested) {
+      const running =
+        this.inFlightListing?.generation === generation ? this.inFlightListing : undefined;
+      if (running) {
+        const shared = await running.result;
+        if (shared) return shared;
+      }
+    }
+
     const listing = this.listFromServer(options, token).then((result) => {
       // A listing whose request the host cancelled is not an answer about the server (the
       // client returns no models for a cancelled token): it neither becomes the count nor

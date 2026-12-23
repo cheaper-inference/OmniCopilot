@@ -1565,6 +1565,20 @@ describe("provider current listing (what the panel reports)", () => {
     expect(catalogDownloads()).toBe(1);
   });
 
+  it("deduplicates direct concurrent listModels callers", async () => {
+    const { provider } = makeProvider();
+    const gate = holdNextCatalog();
+
+    const first = provider.listModels({ silent: true });
+    await vi.waitFor(() => expect(gate.held()).toBe(true));
+    const second = provider.listModels({ silent: true });
+    gate.release();
+
+    const [firstResult, secondResult] = await Promise.all([first, second]);
+    expect(firstResult).toBe(secondResult);
+    expect(catalogDownloads()).toBe(1);
+  });
+
   it("reports the last listing the picker's own call made, without another download", async () => {
     const { provider, token } = makeProvider();
     await provider.provideLanguageModelChatInformation({ silent: true }, token);
