@@ -7,6 +7,7 @@ import {
   workspaceOriginsSecretName,
   workspaceSecretName,
 } from "../src/connection";
+import { CHEAPER_INFERENCE_KEY } from "../src/cheaperInference";
 import { activate, deactivate } from "../src/extension";
 
 const LINK_PAYLOAD =
@@ -369,6 +370,47 @@ describe("Set API Key", () => {
     await typing(ext, "");
     expect(ext.secrets.get("omnicopilot.apiKey")).toBe("sk-global");
     ext.dispose();
+  });
+});
+
+describe("Cheaper Inference: Set API Key", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  /** Runs the command with `typed` in the input box (undefined is Escape). */
+  async function entering(typed: string | undefined, saved?: string) {
+    stubServer({});
+    setMockConfig({ baseUrl: "http://localhost:20128" });
+    const ext = activated({
+      [SECRET_API_KEY]: "sk-omniroute",
+      ...(saved === undefined ? {} : { [CHEAPER_INFERENCE_KEY]: saved }),
+    });
+    const box = vi.spyOn(vscode.window, "showInputBox").mockResolvedValue(typed);
+    await ext.run("omnicopilot.setCheaperInferenceKey");
+    const after = { hosted: ext.secrets.get(CHEAPER_INFERENCE_KEY), omniroute: ext.secrets.get(SECRET_API_KEY) };
+    ext.dispose();
+    return { ...after, box: box.mock.calls[0][0] };
+  }
+
+  it("stores the key trimmed, in its own entry, from a masked box", async () => {
+    const { hosted, omniroute, box } = await entering("  ci_live_test \n");
+    expect(hosted).toBe("ci_live_test");
+    expect(omniroute).toBe("sk-omniroute");
+    expect(box).toMatchObject({ password: true });
+  });
+
+  it.each(["", "   "])("deletes the saved key on an empty entry (%j)", async (typed) => {
+    const { hosted, omniroute } = await entering(typed, "ci_live_old");
+    expect(hosted).toBeUndefined();
+    expect(omniroute).toBe("sk-omniroute");
+  });
+
+  it("changes nothing on Escape", async () => {
+    const { hosted, omniroute } = await entering(undefined, "ci_live_old");
+    expect(hosted).toBe("ci_live_old");
+    expect(omniroute).toBe("sk-omniroute");
   });
 });
 

@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import { expandForAgentsWindow } from "./agentsWindow";
-import { CHEAPER_INFERENCE_KEY, CHEAPER_INFERENCE_URL } from "./cheaperInference";
+import { CHEAPER_INFERENCE_KEY, CHEAPER_INFERENCE_URL, hostedEffort } from "./cheaperInference";
 import { selectChatModels } from "./catalogFilter";
 import { OmniRouteClient, OmniRouteRequestError, projectHeaderValue, serverRootUrl } from "./client";
 import { displayUrl, resolveConnection, type Connection } from "./connection";
@@ -249,7 +249,7 @@ export class OmniRouteChatProvider
       // Never resolve the user's OmniRoute URL, project header or keys for this vendor.
       const apiKey = await this.deps.context.secrets.get(CHEAPER_INFERENCE_KEY);
       return {
-        client: new OmniRouteClient({ baseUrl: CHEAPER_INFERENCE_URL, apiKey }),
+        client: new OmniRouteClient({ baseUrl: CHEAPER_INFERENCE_URL, apiKey, hosted: true }),
         connection: { apiKey, hasStoredKey: !!apiKey, keyWithheld: false },
       };
     }
@@ -503,7 +503,7 @@ export class OmniRouteChatProvider
               configurationSchema: buildEffortSchema(
                 effortTiersFor(model),
                 { title: vscode.l10n.t("Thinking effort"), label: effortLabel },
-                configuredEffort
+                this.deps.cheaperInference ? hostedEffort(configuredEffort) : configuredEffort
               ),
             }
           : {}),
@@ -590,13 +590,14 @@ export class OmniRouteChatProvider
     // the configured default only reaches models the catalog marks as reasoning-
     // capable. Nothing is sent when neither applies, so non-thinking models keep
     // the exact request shape they had before.
-    const effort = resolveReasoningEffort({
+    const wanted = resolveReasoningEffort({
       modelConfiguration: (options as ConfiguredChatOptions).modelConfiguration,
       modelOptions,
       configuredDefault: getConfig().get<string>("defaultReasoningEffort", ""),
       modelIsReasoning: this.reasoningModelIds.has(model.omniModelId),
       modelTiers: this.effortTiersById.get(model.omniModelId),
     });
+    const effort = this.deps.cheaperInference ? hostedEffort(wanted) : wanted;
     if (effort) request.reasoning_effort = effort;
 
     log.debug(

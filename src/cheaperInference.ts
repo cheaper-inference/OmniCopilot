@@ -9,6 +9,18 @@ interface CatalogEntry extends Omit<OmniRouteModel, "pricing"> {
   pricing?: OmniRouteModel["pricing"] & { input_per_million?: string | number; output_per_million?: string | number };
 }
 
+/** The catalog says whether a model reasons, not which levels it takes. The API reference names one
+ * family with a shorter range, Gemini 3 (`minimal` to `high`, `none` is a 400), so the hosted vendor
+ * stays inside it. */
+const HOSTED_EFFORT_TIERS = ["low", "medium", "high"];
+
+/** The level to send for the one asked for. A level above the range is sent as the top one. Anything
+ * else outside it (`none` included) is left out, and the model decides. */
+export function hostedEffort(effort: string | undefined): string | undefined {
+  if (effort === "xhigh" || effort === "max") return "high";
+  return effort && HOSTED_EFFORT_TIERS.includes(effort) ? effort : undefined;
+}
+
 function rate(value: string | number | undefined): number | undefined {
   if (value == null || String(value).trim() === "") return undefined;
   const n = Number(value);
@@ -33,6 +45,7 @@ export function cheaperInferenceModels(rows: CatalogEntry[]): OmniRouteModel[] {
         tool_calling: row.features?.includes("tool-use") === true,
         vision: row.capabilities.vision === true,
         reasoning: row.capabilities.reasoning === true,
+        ...(row.capabilities.reasoning === true ? { effort_tiers: [...HOSTED_EFFORT_TIERS] } : {}),
       },
       free: row.is_free === true,
       pricing: {
