@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { OmniRouteClient, serverRootUrl } from "./client";
+import { CHEAPER_INFERENCE_KEY } from "./cheaperInference";
 import { configureCliTool } from "./cliBridge";
 import {
   clearApiKey,
@@ -131,6 +132,27 @@ export function activate(context: vscode.ExtensionContext): void {
   context.subscriptions.push(vscode.lm.registerLanguageModelChatProvider(VENDOR, provider));
   log.info(`Language model chat provider registered (vendor: ${VENDOR})`);
 
+  const hosted = new OmniRouteChatProvider({ context, log, cheaperInference: true });
+  context.subscriptions.push(
+    hosted,
+    vscode.lm.registerLanguageModelChatProvider("cheaper-inference", hosted),
+    context.secrets.onDidChange(({ key }) => {
+      if (key === CHEAPER_INFERENCE_KEY) background("Cheaper Inference catalog", hosted.refresh());
+    }),
+    vscode.commands.registerCommand("omnicopilot.setCheaperInferenceKey", async () => {
+      const key = await vscode.window.showInputBox({
+        title: "Cheaper Inference · " + vscode.l10n.t("API key"),
+        prompt: "Hosted chat sends code and prompts to Cheaper Inference and may incur charges.",
+        placeHolder: vscode.l10n.t("Stored securely in the OS keychain (SecretStorage). Leave empty to clear."),
+        password: true,
+        ignoreFocusOut: true,
+      });
+      if (key === undefined) return;
+      if (key.trim()) await context.secrets.store(CHEAPER_INFERENCE_KEY, key.trim());
+      else await context.secrets.delete(CHEAPER_INFERENCE_KEY);
+    })
+  );
+
   panel = new OmniPanelProvider(
     context,
     log,
@@ -179,6 +201,7 @@ export function activate(context: vscode.ExtensionContext): void {
       );
       statusBar?.restart({ keepUsage: !usageAffected });
       background("Model refresh", provider?.refresh());
+      background("Cheaper Inference catalog", hosted.refresh());
       background("Panel refresh", panel?.refreshStatus());
       withheldKeyWatcher.schedule();
       background("Workspace URL check", showIgnoredWorkspaceUrlNotice(context));

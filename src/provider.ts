@@ -1,5 +1,6 @@
 import * as vscode from "vscode";
 import { expandForAgentsWindow } from "./agentsWindow";
+import { CHEAPER_INFERENCE_KEY, CHEAPER_INFERENCE_URL } from "./cheaperInference";
 import { selectChatModels } from "./catalogFilter";
 import { OmniRouteClient, OmniRouteRequestError, projectHeaderValue, serverRootUrl } from "./client";
 import { displayUrl, resolveConnection, type Connection } from "./connection";
@@ -106,6 +107,7 @@ export function isKeyRejection(status: number | undefined): status is 401 | 403 
 }
 
 export interface ProviderDeps {
+  cheaperInference?: boolean;
   context: vscode.ExtensionContext;
   log: vscode.LogOutputChannel;
   /** Called whenever a request round-trip settles, with success flag —
@@ -232,10 +234,25 @@ export class OmniRouteChatProvider
   }
 
   private async makeClient(): Promise<OmniRouteClient> {
-    return (await this.connect()).client;
+    const { client, connection } = await this.connect();
+    if (this.deps.cheaperInference && !connection.apiKey) {
+      throw new Error("Cheaper Inference: " + vscode.l10n.t("Set API key"));
+    }
+    return client;
   }
 
-  private async connect(): Promise<{ client: OmniRouteClient; connection: Connection }> {
+  private async connect(): Promise<{
+    client: OmniRouteClient;
+    connection: Pick<Connection, "apiKey" | "hasStoredKey" | "keyWithheld">;
+  }> {
+    if (this.deps.cheaperInference) {
+      // Never resolve the user's OmniRoute URL, project header or keys for this vendor.
+      const apiKey = await this.deps.context.secrets.get(CHEAPER_INFERENCE_KEY);
+      return {
+        client: new OmniRouteClient({ baseUrl: CHEAPER_INFERENCE_URL, apiKey }),
+        connection: { apiKey, hasStoredKey: !!apiKey, keyWithheld: false },
+      };
+    }
     const connection = await resolveConnection(this.deps.context);
     const { baseUrl, apiKey } = connection;
     // The client puts the project on chat requests only. The opt-in is a privacy
@@ -362,12 +379,19 @@ export class OmniRouteChatProvider
     const { client, connection } = await this.connect();
     const serverUrl = serverRootUrl(client.baseUrl);
 
+    if (this.deps.cheaperInference && !connection.apiKey) {
+      return { infos: [], ok: true, count: 0, serverUrl, keyWithheld: false };
+    }
+
     let models: OmniRouteModel[];
     let combos: OmniRouteCombo[];
     try {
       // The combos only add detail to the picker, so they are fetched at the
       // same time and a failure there (listCombos never throws) costs nothing.
-      [models, combos] = await Promise.all([client.listModels(token), client.listCombos(token)]);
+      [models, combos] = await Promise.all([
+        client.listModels(token),
+        this.deps.cheaperInference ? [] : client.listCombos(token),
+      ]);
       this.deps.onActivity?.(true);
     } catch (err) {
       // An HTTP error (a 401, say) means the server answered: still reachable.
@@ -383,7 +407,11 @@ export class OmniRouteChatProvider
         failure: { status, message },
         keyWithheld: connection.keyWithheld,
       };
-      if (!isKeyRejection(status)) {
+      if (this.deps.cheaperInference) {
+        this.failureNotices.set(listing, () => void vscode.window.showWarningMessage(
+          vscode.l10n.t("The request to {0} failed ({1}).", "Cheaper Inference", status ?? "network")
+        ));
+      } else if (!isKeyRejection(status)) {
         this.failureNotices.set(listing, () => void this.offerConnectionHelp(serverUrl));
       } else if (!connection.keyWithheld) {
         this.failureNotices.set(listing, () => void this.offerKeyHelp(serverUrl, status, connection.hasStoredKey));
@@ -441,7 +469,7 @@ export class OmniRouteChatProvider
       const price = priceLabel(model, (message, ...args) => vscode.l10n.t(message, ...args));
       const tooltip = [
         // The id and the owner are server text: one plain line, capped, no link syntax.
-        `OmniRoute · ${plainModelText(model.id)}`,
+        `${this.deps.cheaperInference ? "Cheaper Inference" : "OmniRoute"} · ${plainModelText(model.id)}`,
         ...(combo ? [comboSummary(combo)] : []),
         ...(isReasoningModel(model) ? ["extended thinking"] : []),
       ].join(" · ");
@@ -449,7 +477,7 @@ export class OmniRouteChatProvider
       infos.push({
         id: model.id,
         name: described.name,
-        family: typeof model.owned_by === "string" && model.owned_by ? model.owned_by : "omniroute",
+        family: typeof model.owned_by === "string" && model.owned_by ? model.owned_by : this.deps.cheaperInference ? "cheaper-inference" : "omniroute",
         version: "1.0.0",
         detail:
           model.owned_by === "combo"
