@@ -1,3 +1,4 @@
+import { cheaperInferenceModels } from "./cheaperInference";
 import { randomBytes } from "node:crypto";
 import { classifyNetworkError, type ProbeFailure, type ProbeResult } from "./diagnostics";
 import { isFramingAllowed } from "./embed";
@@ -26,6 +27,9 @@ export interface ClientOptions {
   /** The project name to send as `x-omniroute-project` on chat requests, already
    * reduced by `projectHeaderValue`. Nothing is sent without it. */
   project?: string;
+  /** The hosted Cheaper Inference API instead of an OmniRoute server: its catalog has another
+   * shape, and errors carry its name. */
+  hosted?: boolean;
 }
 
 const USER_AGENT = "OmniCopilot-VSCode";
@@ -90,6 +94,11 @@ export class OmniRouteClient {
 
   get baseUrl(): string {
     return normalizeBaseUrl(this.opts.baseUrl);
+  }
+
+  /** The name of the service in error messages. */
+  private get service(): string {
+    return this.opts.hosted ? "Cheaper Inference" : "OmniRoute";
   }
 
   /** Fast availability probe: `HEAD /v1/models`, which OmniRoute serves explicitly. */
@@ -177,7 +186,7 @@ export class OmniRouteClient {
     }, MODELS_TIMEOUT_MS);
     const timeoutError = (cause: unknown) =>
       new OmniRouteRequestError(
-        `OmniRoute /models did not answer within ${MODELS_TIMEOUT_MS / 1000} s`,
+        `${this.service} /models did not answer within ${MODELS_TIMEOUT_MS / 1000} s`,
         { network: true },
         cause
       );
@@ -185,15 +194,16 @@ export class OmniRouteClient {
     try {
       let res: Response;
       try {
-        res = await fetch(`${this.baseUrl}/models?prefix=alias`, {
+        const query = this.opts.hosted ? "?type=text&streaming=true" : "?prefix=alias";
+        res = await fetch(`${this.baseUrl}/models${query}`, {
           headers: headers(this.opts.apiKey, false),
           signal: ctrl.signal,
         });
       } catch (err) {
-        throw timedOut ? timeoutError(err) : networkError(err);
+        throw timedOut ? timeoutError(err) : networkError(err, this.service);
       }
       if (!res.ok) {
-        throw new OmniRouteRequestError(`OmniRoute /models returned HTTP ${res.status}`, {
+        throw new OmniRouteRequestError(`${this.service} /models returned HTTP ${res.status}`, {
           status: res.status,
         });
       }
@@ -205,7 +215,8 @@ export class OmniRouteClient {
         if (timedOut) throw timeoutError(err);
         throw err;
       }
-      return Array.isArray(body.data) ? body.data : [];
+      if (!Array.isArray(body.data)) return [];
+      return this.opts.hosted ? cheaperInferenceModels(body.data) : body.data;
     } finally {
       clearTimeout(timer);
     }
@@ -271,13 +282,13 @@ export class OmniRouteClient {
       // A cancelled request keeps propagating as an abort; anything else means
       // the server could not be reached.
       if (signal.aborted || (err as { name?: string } | null)?.name === "AbortError") throw err;
-      throw networkError(err);
+      throw networkError(err, this.service);
     }
 
     if (!res.ok || !res.body) {
       const { detail, retryAfterMs } = await readErrorBody(res);
       throw new OmniRouteRequestError(
-        `OmniRoute request failed (HTTP ${res.status})${detail ? `: ${detail}` : ""}`,
+        `${this.service} request failed (HTTP ${res.status})${detail ? `: ${detail}` : ""}`,
         {
           status: res.status,
           retryAfterMs: parseRetryAfter(res.headers.get("retry-after")) ?? retryAfterMs,
@@ -301,7 +312,7 @@ export class OmniRouteClient {
           // like one before the headers (the provider retries it while nothing
           // has reached the editor).
           if (signal.aborted || (err as { name?: string } | null)?.name === "AbortError") throw err;
-          throw networkError(err);
+          throw networkError(err, this.service);
         }
         const { done, value } = chunk;
         if (done) break;
@@ -559,12 +570,12 @@ function streamError(error: StreamErrorBody, message: string): OmniRouteRequestE
 
 /** `fetch` rejected without an HTTP answer. Node reports `TypeError: fetch
  * failed` and keeps the real reason (ECONNREFUSED, ENOTFOUND…) in `cause`. */
-function networkError(err: unknown): OmniRouteRequestError {
+function networkError(err: unknown, service: string): OmniRouteRequestError {
   const reason = errorText(err);
   const cause = err instanceof Error ? errorText(err.cause) : "";
   const detail = [reason, cause].filter(Boolean).join(": ");
   return new OmniRouteRequestError(
-    `OmniRoute request failed (network error)${detail ? `: ${detail}` : ""}`,
+    `${service} request failed (network error)${detail ? `: ${detail}` : ""}`,
     { network: true },
     err
   );

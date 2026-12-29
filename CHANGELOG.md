@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.5.6
+
+An optional hosted provider, contributed by @fab-keak.
+
+### Added
+
+- **Cheaper Inference in the model picker.** Run *Cheaper Inference: Set API Key* to list the hosted
+  models in Copilot Chat and use them without a local server. The list has only the text models that
+  stream and support chat completions, and reasoning models offer Low, Medium and High as thinking
+  effort. If your default effort is `xhigh` or `max`, this service gets `high`. `none` is not sent, so
+  it does not turn thinking off here: the model decides, and that can cost more.
+  Until a key is saved, this provider makes no requests.
+  Prompts and code go to the hosted service, and usage can incur charges
+  ([#69](https://github.com/cheaper-inference/OmniCopilot/pull/69)).
+- **A separate key for the hosted service.** It is stored apart from the OmniRoute key, which the
+  hosted provider never reads. Run the same command and submit an empty field to clear it. The hosted
+  models then leave the picker ([#69](https://github.com/cheaper-inference/OmniCopilot/pull/69)).
+
 ## 1.5.5
 
 Two fixes contributed by Paco Cartones.

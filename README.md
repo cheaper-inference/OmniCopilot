@@ -28,6 +28,18 @@
 
 > 🆓 **No Copilot subscription required.** Since VS Code 1.122, provider models work without a GitHub sign-in and without any Copilot plan. VS Code + OmniRoute + this extension = a fully working AI chat with agent mode, for free.
 
+## Optional hosted provider
+
+Run **Cheaper Inference: Set API Key** from the command palette and select a
+model under **Cheaper Inference** in Copilot Chat. This uses the [hosted
+API](https://www.cheaperinference.com/docs) directly. Prompts and code go to
+the service and its upstream providers. Usage can incur charges. Check the
+[privacy settings](https://www.cheaperinference.com/legal/privacy) before sending code.
+
+The key is stored separately in VS Code SecretStorage. Run the same command
+and submit an empty field to disconnect. Until you supply a key, this provider
+makes no requests. Your OmniRoute server, keys and dashboard stay separate.
+
 ## Why this extension?
 
 - **Every model, one picker.** OmniRoute unifies hundreds of providers (OpenAI-compatible, Anthropic, Gemini, Ollama, local, OAuth-based free tiers…) behind a single endpoint — **many of them free, and free forever**. Every model it serves shows up in your Copilot Chat model dropdown.

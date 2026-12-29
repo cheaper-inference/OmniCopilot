@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as vscode from "vscode";
 import { setMockConfig, setMockInspect, setMockWorkspace, setThinkingPartAvailable } from "./vscode.mock";
+import { CHEAPER_INFERENCE_KEY } from "../src/cheaperInference";
 import { SECRET_API_KEY, SECRET_API_KEY_ORIGINS } from "../src/connection";
 import * as providerModule from "../src/provider";
 import { OmniRouteChatProvider } from "../src/provider";
@@ -714,7 +715,10 @@ describe("provider catalog", () => {
     fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
   });
-  afterEach(() => vi.unstubAllGlobals());
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    setMockWorkspace();
+  });
 
   function catalog(data: unknown[]): Response {
     return new Response(JSON.stringify({ object: "list", data }), {
@@ -722,6 +726,130 @@ describe("provider catalog", () => {
       headers: { "content-type": "application/json" },
     });
   }
+
+  it("isolates the hosted key and lists only streaming Cheaper Inference chat models", async () => {
+    const { context, log, token } = makeProvider();
+    await context.secrets.store(SECRET_API_KEY, "local-only");
+    const hosted = new OmniRouteChatProvider({
+      context: context as unknown as vscode.ExtensionContext,
+      log: log as unknown as vscode.LogOutputChannel,
+      cheaperInference: true,
+    });
+    const list = () => hosted.provideLanguageModelChatInformation({ silent: true }, token);
+    expect(await list()).toEqual([]);
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await context.secrets.store(CHEAPER_INFERENCE_KEY, "hosted-only");
+    const chat = {
+      id: "gpt-5.4-mini", type: "text", supported_endpoints: ["/v1/chat/completions"],
+      features: ["tool-use"], capabilities: { streaming: true, vision: true },
+      pricing: { input_per_million: "0.75", output_per_million: "4.5" },
+    };
+    fetchMock.mockImplementation(async () => catalog([
+      chat, { ...chat, id: "batch", supported_endpoints: ["/v1/batches"] },
+      { ...chat, id: "offline", capabilities: { streaming: false } },
+      { ...chat, id: "image", type: "image" },
+    ]));
+    const entries = await list();
+    expect(entries).toHaveLength(1);
+    expect(entries[0].id).toBe(chat.id);
+    expect(entries[0].capabilities).toMatchObject({ toolCalling: true, imageInput: true });
+    expect(entries[0].pricing).toContain("0.75");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock.mock.calls[0][0]).toBe("https://api.cheaperinference.com/v1/models?type=text&streaming=true");
+    expect(fetchMock.mock.calls[0][1].headers.Authorization).toBe("Bearer hosted-only");
+    await context.secrets.delete(CHEAPER_INFERENCE_KEY);
+    expect(await list()).toEqual([]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    hosted.dispose();
+  });
+
+  /** The hosted vendor with its key saved, next to an OmniRoute key and the project opt-in. */
+  async function hostedVendor(config: Record<string, unknown> = {}) {
+    const { context, log, progress, token } = makeProvider({ config: { sendProjectName: true, ...config } });
+    setMockWorkspace({ name: "secret-project", folders: ["file:///w"] });
+    await context.secrets.store(SECRET_API_KEY, "local-only");
+    await context.secrets.store(SECRET_API_KEY_ORIGINS, JSON.stringify(["http://gateway.test"]));
+    await context.secrets.store(CHEAPER_INFERENCE_KEY, "hosted-only");
+    const hosted = new OmniRouteChatProvider({
+      context: context as unknown as vscode.ExtensionContext,
+      log: log as unknown as vscode.LogOutputChannel,
+      cheaperInference: true,
+    });
+    fetchMock.mockResolvedValueOnce(catalog([
+      {
+        id: "gemini-3-flash", type: "text", supported_endpoints: ["/v1/chat/completions"],
+        features: ["tool-use"], capabilities: { streaming: true, vision: true, reasoning: true },
+      },
+    ]));
+    const [entry] = await hosted.provideLanguageModelChatInformation({ silent: true }, token);
+    const chat = (options: Record<string, unknown> = {}) =>
+      hosted.provideLanguageModelChatResponse(
+        entry,
+        [
+          {
+            role: vscode.LanguageModelChatMessageRole.User,
+            content: [new vscode.LanguageModelTextPart("go")],
+          } as never,
+        ],
+        { tools: [], toolMode: 1, ...options } as never,
+        progress,
+        token
+      );
+    const answer = () =>
+      fetchMock.mockResolvedValueOnce(sseResponse([{ choices: [{ delta: { content: "ok" } }] }]));
+    return { hosted, entry, chat, answer };
+  }
+
+  it("sends a hosted chat to Cheaper Inference with its own key and without the project name", async () => {
+    const { hosted, chat, answer } = await hostedVendor();
+    answer();
+    await chat();
+
+    const [url, init] = fetchMock.mock.calls[1] as [string, RequestInit];
+    expect(url).toBe("https://api.cheaperinference.com/v1/chat/completions");
+    expect(init.headers).toMatchObject({ Authorization: "Bearer hosted-only" });
+    expect(init.headers).not.toHaveProperty("x-omniroute-project");
+    expect(JSON.stringify(init)).not.toContain("local-only");
+    expect(JSON.stringify(init)).not.toContain("secret-project");
+    hosted.dispose();
+  });
+
+  it("offers and sends only thinking levels every hosted family accepts", async () => {
+    const { hosted, entry, chat, answer } = await hostedVendor({ defaultReasoningEffort: "max" });
+    const { reasoningEffort } = (
+      entry as unknown as {
+        configurationSchema: { properties: { reasoningEffort: { enum: string[]; default?: string } } };
+      }
+    ).configurationSchema.properties;
+    expect(reasoningEffort.enum).toEqual(["low", "medium", "high"]);
+    expect(reasoningEffort.default).toBe("high");
+
+    const sent = async (options: Record<string, unknown>) => {
+      answer();
+      await chat(options);
+      const init = fetchMock.mock.calls.at(-1)?.[1] as RequestInit;
+      return (JSON.parse(init.body as string) as { reasoning_effort?: string }).reasoning_effort;
+    };
+    expect(await sent({})).toBe("high"); // the configured default, max
+    expect(await sent({ modelConfiguration: { reasoningEffort: "medium" } })).toBe("medium");
+    expect(await sent({ modelOptions: { reasoning_effort: "xhigh" } })).toBe("high");
+    expect(await sent({ modelOptions: { reasoning_effort: "none" } })).toBeUndefined();
+    hosted.dispose();
+  });
+
+  it("names Cheaper Inference, not OmniRoute, when a hosted request fails", async () => {
+    const { hosted, chat } = await hostedVendor();
+    const failed = async () => {
+      const error: unknown = await chat().then(() => undefined, (err: unknown) => err);
+      return (error as Error).message;
+    };
+    fetchMock.mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: { message: "Insufficient wallet balance" } }), { status: 402 })
+    );
+    expect(await failed()).toBe("Cheaper Inference request failed (HTTP 402): Insufficient wallet balance");
+    hosted.dispose();
+  });
 
   it("lists models with the name and limits OmniRoute really sends", async () => {
     fetchMock.mockImplementation(async () =>

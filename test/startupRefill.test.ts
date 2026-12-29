@@ -78,7 +78,8 @@ function harness() {
       }
     }
   };
-  vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((_vendor: string, p: unknown) => {
+  vi.spyOn(vscode.lm, "registerLanguageModelChatProvider").mockImplementation(((vendor: string, p: unknown) => {
+    if (vendor !== "omniroute") return { dispose() {} };
     provider = p as Provider;
     provider.onDidChangeLanguageModelChatInformation(() => void setTimeout(() => void hostList(), 5));
     return { dispose() {} };
