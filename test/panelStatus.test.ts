@@ -5,6 +5,7 @@ import { OmniRouteClient } from "../src/client";
 import type { ProbeResult } from "../src/diagnostics";
 import { resolveConnection, storeApiKey } from "../src/connection";
 import { OmniPanelProvider } from "../src/panel";
+import type { ModelListing } from "../src/provider";
 import { listedModels } from "./panelHelpers";
 
 function fakeContext() {
@@ -339,6 +340,49 @@ describe("panel usage without the usage command", () => {
       providers: [],
       personal: { dailyLimitUsd: 5, dailyText: "$1.20 / $5.00 (76% left)", weeklyText: "" },
     });
+  });
+
+  it("starts the usage fetch while the picker listing is still pending", async () => {
+    vi.spyOn(OmniRouteClient.prototype, "probe").mockResolvedValue({ ok: true, status: 200 });
+    const json = (body: unknown) =>
+      new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+    const fetchMock = vi.fn().mockResolvedValue(json({ allowed: false }));
+    vi.stubGlobal("fetch", fetchMock);
+    setMockConfig({ baseUrl: "https://gateway.test" });
+    const context = fakeContext();
+    await storeApiKey(context, "sk-test", "https://gateway.test");
+
+    let finishListing!: (listing: ModelListing) => void;
+    const listingPromise = new Promise<ModelListing>((resolve) => {
+      finishListing = resolve;
+    });
+    const log = { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() };
+    const panel = new OmniPanelProvider(
+      context,
+      log as unknown as vscode.LogOutputChannel,
+      async () => undefined,
+      () => listingPromise
+    );
+    const posted: Array<Record<string, unknown>> = [];
+    (panel as unknown as { view: unknown }).view = {
+      webview: { postMessage: async (message: Record<string, unknown>) => void posted.push(message) },
+    };
+
+    const refresh = panel.refreshStatus();
+    try {
+      await vi.waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    } finally {
+      finishListing({
+        infos: [],
+        ok: true,
+        serverUrl: "https://gateway.test",
+        count: 0,
+        keyWithheld: false,
+      });
+    }
+    await refresh;
+
+    expect(posted[0]).toMatchObject({ type: "status", online: true, modelCount: 0 });
   });
 });
 
