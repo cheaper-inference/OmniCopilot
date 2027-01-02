@@ -266,29 +266,31 @@ export class OmniPanelProvider implements vscode.WebviewViewProvider {
       // The count is the picker's: what the provider listed, after the chat-model
       // filter and omnicopilot.modelFilter. A failure to read it leaves the status
       // without a count rather than failing the whole status.
-      try {
-        const listing = await this.currentListing();
-        if (listing.ok) {
-          modelCount = listing.count;
-          models = listing.infos
-            .filter((info) => !info.id.endsWith(AGENTS_WINDOW_ID_SUFFIX))
-            .map((info) => ({ id: info.omniModelId, name: info.name }));
-        } else if (listing.failure?.message) {
-          detail = detail ? `${detail} ${listing.failure.message}` : listing.failure.message;
-        }
-      } catch (err) {
-        this.log.warn(`Panel model count failed: ${String(err)}`);
-      }
       // The usage endpoints answer to a key. With none in effect (none stored, or the
       // stored one withheld from this server) they are not asked and the section is hidden.
-      try {
-        if (apiKey) usage = await fetchUsage(url, apiKey, vscode.l10n.t);
-      } catch {
-        // An unreachable/refused usage endpoint must not blank the status —
-        // the section simply hides. `unsupported` is the same signal, kept
-        // distinct inside the view so the panel can hide it deliberately.
-        usage = undefined;
-      }
+      const listingPromise = this.currentListing()
+        .then((listing) => {
+          if (listing.ok) {
+            modelCount = listing.count;
+            models = listing.infos
+              .filter((info) => !info.id.endsWith(AGENTS_WINDOW_ID_SUFFIX))
+              .map((info) => ({ id: info.omniModelId, name: info.name }));
+          } else if (listing.failure?.message) {
+            detail = detail ? `${detail} ${listing.failure.message}` : listing.failure.message;
+          }
+        })
+        .catch((err: unknown) => {
+          this.log.warn(`Panel model count failed: ${String(err)}`);
+        });
+      const usagePromise = apiKey
+        ? fetchUsage(url, apiKey, vscode.l10n.t).catch(() => {
+            // An unreachable/refused usage endpoint must not blank the status —
+            // the section simply hides. `unsupported` is the same signal, kept
+            // distinct inside the view so the panel can hide it deliberately.
+            return undefined;
+          })
+        : Promise.resolve(undefined);
+      [, usage] = await Promise.all([listingPromise, usagePromise]);
     }
 
     return {
